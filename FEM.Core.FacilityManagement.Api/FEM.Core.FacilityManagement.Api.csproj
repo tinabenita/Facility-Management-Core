@@ -1,0 +1,18 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Swashbuckle.AspNetCore" Version="6.6.2" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\FEM.Core.FacilityManagement.Application\FEM.Core.FacilityManagement.Application.csproj" />
+    <ProjectReference Include="..\FEM.Core.FacilityManagement.Infrastructure\FEM.Core.FacilityManagement.Infrastructure.csproj" />
+  </ItemGroup>
+
+</Project>

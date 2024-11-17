@@ -1,7 +1,9 @@
 
 using System;
+using FEM.Core.FacilityManagement.Application.Interface;
 using FEM.Core.FacilityManagement.Infrastructure.Data;
 using FEM.Core.FacilityManagement.Infrastructure.DependancyInjection;
+using FEM.Core.FacilityManagement.Infrastructure.Respository;
 using Microsoft.EntityFrameworkCore;
 
 namespace FEM.Core.FacilityManagement.Api
@@ -23,6 +25,7 @@ namespace FEM.Core.FacilityManagement.Api
                 options => options.UseNpgsql(builder.Configuration.GetConnectionString("DefaultConnection"))
             );
 
+            builder.Services.AddScoped<IFacilityRepository, FacilityRepository>();
 
             var app = builder.Build();
 

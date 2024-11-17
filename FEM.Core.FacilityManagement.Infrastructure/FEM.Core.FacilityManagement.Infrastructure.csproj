@@ -21,6 +21,7 @@
 
   <ItemGroup>
     <ProjectReference Include="..\FEM.Core.FacilityManagement.Application\FEM.Core.FacilityManagement.Application.csproj" />
+	<InternalsVisibleTo Include="FEM.Core.FacilityManagement.Api" />
   </ItemGroup>
 
 </Project>

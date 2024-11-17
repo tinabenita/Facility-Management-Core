@@ -15,7 +15,7 @@ namespace FEM.Core.FacilityManagement.Application.Interface
 
         Task<Facility> GetFacilityById(Guid FacilityId);
 
-        Task<IEnumerable<Facility>> CreateFacility(RequestFacilityDTO requestFacilityDTO);
+        Task<Facility> CreateFacility(RequestFacilityDTO requestFacilityDTO);
 
         Task<IEnumerable<Facility>> UpdateFacility(Guid FacilityId, RequestFacilityDTO requestFacilityDTO);
 

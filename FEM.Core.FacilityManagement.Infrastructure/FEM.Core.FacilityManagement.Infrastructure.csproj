@@ -24,4 +24,8 @@
 	<InternalsVisibleTo Include="FEM.Core.FacilityManagement.Api" />
   </ItemGroup>
 
+  <ItemGroup>
+    <Folder Include="DependancyInjection\" />
+  </ItemGroup>
+
 </Project>

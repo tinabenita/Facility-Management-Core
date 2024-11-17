@@ -1,8 +1,8 @@
 
 using System;
 using FEM.Core.FacilityManagement.Application.Interface;
+using FEM.Core.FacilityManagement.Application.Services;
 using FEM.Core.FacilityManagement.Infrastructure.Data;
-using FEM.Core.FacilityManagement.Infrastructure.DependancyInjection;
 using FEM.Core.FacilityManagement.Infrastructure.Respository;
 using Microsoft.EntityFrameworkCore;
 
@@ -26,6 +26,8 @@ namespace FEM.Core.FacilityManagement.Api
             );
 
             builder.Services.AddScoped<IFacilityRepository, FacilityRepository>();
+
+            builder.Services.AddScoped<FacilityServices>();
 
             var app = builder.Build();
 

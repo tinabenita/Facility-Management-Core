@@ -7,6 +7,7 @@ using FEM.Core.FacilityManagement.Application.DTO;
 using FEM.Core.FacilityManagement.Application.Interface;
 using FEM.Core.FacilityManagement.Domain.Models;
 using FEM.Core.FacilityManagement.Infrastructure.Data;
+using Microsoft.EntityFrameworkCore;
 
 namespace FEM.Core.FacilityManagement.Infrastructure.Respository;
 
@@ -22,9 +23,26 @@ internal class FacilityRepository : IFacilityRepository
         //_facilityRepository = facilityRepository;
     }
 
-    public Task<IEnumerable<Facility>> CreateFacility(RequestFacilityDTO requestFacilityDTO)
+    public async Task<Facility> CreateFacility(RequestFacilityDTO requestFacilityDTO)
     {
-        throw new NotImplementedException();
+
+        Facility facility = new Facility
+        {
+            FacilityId = Guid.NewGuid(),
+            Name = requestFacilityDTO.Name,
+            City = requestFacilityDTO.City,
+            Country = requestFacilityDTO.Country,
+            StreetAddress = requestFacilityDTO.StreetAddress,
+            Pincode = requestFacilityDTO.Pincode,
+            OrganizationId = requestFacilityDTO.OrganizationId
+        };
+
+        await _appDbContext.Facilities.AddAsync(facility);
+
+        await _appDbContext.SaveChangesAsync();
+
+        return facility;
+        
     }
 
     public Task<IEnumerable<Facility>> DeleteFacility(Guid FacilityId)

@@ -10,6 +10,7 @@
     <ProjectReference Include="..\FEM.Core.FacilityManagement.Domain\FEM.Core.FacilityManagement.Domain.csproj" />
 	 <InternalsVisibleTo Include="FEM.Core.FacilityManagement.Infrastructure" />
 	  <InternalsVisibleTo Include="FEM.Core.FacilityManagement.Api" />
+	  
   </ItemGroup>
 
 </Project>

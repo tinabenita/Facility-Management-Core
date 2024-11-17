@@ -1,4 +1,9 @@
 
+using System;
+using FEM.Core.FacilityManagement.Infrastructure.Data;
+using FEM.Core.FacilityManagement.Infrastructure.DependancyInjection;
+using Microsoft.EntityFrameworkCore;
+
 namespace FEM.Core.FacilityManagement.Api
 {
     public class Program
@@ -14,7 +19,13 @@ namespace FEM.Core.FacilityManagement.Api
             builder.Services.AddEndpointsApiExplorer();
             builder.Services.AddSwaggerGen();
 
+            builder.Services.AddDbContext<AppDbContext>(
+                options => options.UseNpgsql(builder.Configuration.GetConnectionString("DefaultConnection"))
+            );
+
+
             var app = builder.Build();
+
 
             // Configure the HTTP request pipeline.
             if (app.Environment.IsDevelopment())

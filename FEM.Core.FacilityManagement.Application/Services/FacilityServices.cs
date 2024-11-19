@@ -1,9 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-using FEM.Core.FacilityManagement.Application.DTO;
+﻿using FEM.Core.FacilityManagement.Application.DTO;
 using FEM.Core.FacilityManagement.Application.Interface;
 using FEM.Core.FacilityManagement.Domain.Models;
 
@@ -18,28 +13,28 @@ public class FacilityServices : IFacilityRepository
         _facilityRepository = facilityRepository;
     }
 
-    public Task<Facility> CreateFacility(RequestFacilityDTO requestFacilityDTO)
+    public async Task<Facility> CreateFacility(RequestFacilityDTO requestFacilityDTO)
     {
-        return _facilityRepository.CreateFacility(requestFacilityDTO);
+        return await _facilityRepository.CreateFacility(requestFacilityDTO);
     }
 
-    public Task<IEnumerable<Facility>> DeleteFacility(Guid FacilityId)
+    public async Task<IEnumerable<Facility>> DeleteFacility(Guid FacilityId)
     {
-        return _facilityRepository.DeleteFacility(FacilityId);
+        return await _facilityRepository.DeleteFacility(FacilityId);
     }
 
-    public Task<IEnumerable<Facility>> GetFacilities()
+    public async Task<IEnumerable<Facility>> GetFacilities()
     {
-        return _facilityRepository.GetFacilities();
+        return await _facilityRepository.GetFacilities();
     }
 
-    public Task<Facility> GetFacilityById(Guid FacilityId)
+    public async Task<Facility> GetFacilityById(Guid FacilityId)
     {
-        return _facilityRepository.GetFacilityById(FacilityId);
+        return await _facilityRepository.GetFacilityById(FacilityId);
     }
 
-    public Task<IEnumerable<Facility>> UpdateFacility(Guid FacilityId, RequestFacilityDTO requestFacilityDTO)
+    public async Task<IEnumerable<Facility>> UpdateFacility(Guid FacilityId, RequestFacilityDTO requestFacilityDTO)
     {
-        return _facilityRepository.UpdateFacility(FacilityId, requestFacilityDTO);
+        return await _facilityRepository.UpdateFacility(FacilityId, requestFacilityDTO);
     }
 }

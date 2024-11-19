@@ -8,7 +8,7 @@ using FEM.Core.FacilityManagement.Domain.Models;
 
 namespace FEM.Core.FacilityManagement.Application.Interface
 {
-    internal interface IFacilityRepository
+    public interface IFacilityRepository
     {
 
         Task<IEnumerable<Facility>> GetFacilities();

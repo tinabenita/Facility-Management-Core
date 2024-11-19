@@ -6,7 +6,7 @@ using System.Threading.Tasks;
 
 namespace FEM.Core.FacilityManagement.Domain.Models;
 
-internal class Facility
+public class Facility
 {
     private Guid facilityId;
 

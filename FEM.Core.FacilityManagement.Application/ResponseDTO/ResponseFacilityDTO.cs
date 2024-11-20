@@ -20,10 +20,10 @@ namespace FEM.Core.FacilityManagement.Application.ResponseDTO
         public string StreetAddress { get; set; } = string.Empty;
 
         [Required]
-        public int City { get; set; }
+        public string City { get; set; } = string.Empty;
 
         [Required]
-        public int Country { get; set; }
+        public string Country { get; set; } = string.Empty;
 
 
         [Required]

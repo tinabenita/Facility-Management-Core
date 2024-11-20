@@ -21,10 +21,12 @@ public class RequestFacilityDTO
     public string StreetAddress { get; set; } = string.Empty;
 
     [Required]
-    public int City { get; set; }
+    [MinLength(3), MaxLength(30)]
+    public string City { get; set; } = string.Empty;
 
     [Required]
-    public int Country { get; set; }
+    [MinLength(3), MaxLength(30)]
+    public string Country { get; set; } = string.Empty;
 
 
     [Required]
@@ -33,6 +35,6 @@ public class RequestFacilityDTO
 
 
     [Required]
-    public Guid organizationId { get; set; }
+    public Guid OrganizationId { get; set; }
 
 }

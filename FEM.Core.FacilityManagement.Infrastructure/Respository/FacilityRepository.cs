@@ -45,22 +45,22 @@ internal class FacilityRepository : IFacilityRepository
         
     }
 
-    public Task<IEnumerable<Facility>> DeleteFacility(Guid FacilityId)
+    public async Task<IEnumerable<Facility>> DeleteFacility(Guid FacilityId)
     {
         throw new NotImplementedException();
     }
 
-    public Task<IEnumerable<Facility>> GetFacilities()
+    public async Task<IEnumerable<Facility>> GetFacilities()
     {
         throw new NotImplementedException();
     }
 
-    public Task<Facility> GetFacilityById(Guid FacilityId)
+    public async Task<Facility> GetFacilityById(Guid FacilityId)
     {
         throw new NotImplementedException();
     }
 
-    public Task<IEnumerable<Facility>> UpdateFacility(Guid FacilityId, RequestFacilityDTO requestFacilityDTO)
+    public async Task<IEnumerable<Facility>> UpdateFacility(Guid FacilityId, RequestFacilityDTO requestFacilityDTO)
     {
         throw new NotImplementedException();
     }

@@ -1,12 +1,38 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.ComponentModel.DataAnnotations;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
 namespace FEM.Core.FacilityManagement.Application.ResponseDTO
 {
-    internal class ResponseFacilityDTO
+    public class ResponseFacilityDTO
     {
+
+        [Required]
+        [MinLength(1), MaxLength(30)]
+        public string Name { get; set; } = string.Empty;
+
+
+        [Required]
+        [MinLength(3), MaxLength(30)]
+        public string StreetAddress { get; set; } = string.Empty;
+
+        [Required]
+        public int City { get; set; }
+
+        [Required]
+        public int Country { get; set; }
+
+
+        [Required]
+        [RegularExpression(@"^[a-zA-Z0-9]{3,6}$", ErrorMessage = "Please enter a valid Pin Code")]
+        public string PinCode { get; set; } = string.Empty;
+
+
+        [Required]
+        public Guid organizationId { get; set; }
+
     }
 }

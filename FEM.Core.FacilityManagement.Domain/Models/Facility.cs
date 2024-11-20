@@ -61,9 +61,9 @@ public class Facility
         }
     }
 
-    private Guid city;
+    private string city =  string.Empty;
 
-    public Guid City
+    public string City
     {
         get { return city; }
         set
@@ -76,9 +76,9 @@ public class Facility
         }
     }
 
-    private Guid country;
+    private string country = string.Empty;
 
-    public Guid Country
+    public string Country
     {
         get { return country; }
         set
@@ -91,9 +91,9 @@ public class Facility
         }
     }
 
-    private Guid pincode;
+    private string pincode = string.Empty;
 
-    public Guid Pincode
+    public string Pincode
     {
         get { return pincode; }
         set

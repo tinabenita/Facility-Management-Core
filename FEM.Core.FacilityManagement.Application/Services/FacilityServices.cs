@@ -4,7 +4,7 @@ using FEM.Core.FacilityManagement.Domain.Models;
 
 namespace FEM.Core.FacilityManagement.Application.Services;
 
-public class FacilityServices : IFacilityRepository
+public class FacilityServices 
 {
     private readonly IFacilityRepository _facilityRepository;
 
@@ -15,20 +15,22 @@ public class FacilityServices : IFacilityRepository
 
     public async Task<Facility> CreateFacility(RequestFacilityDTO requestFacilityDTO)
     {
-        return await _facilityRepository.CreateFacility(requestFacilityDTO);
+        Facility facility = new Facility
+        {
+
     }
 
-    public async Task<IEnumerable<Facility>> DeleteFacility(Guid FacilityId)
+    public async Task<IEnumerable<Facility>> DeleteFacility(Guid FacilityId) //done
     {
         return await _facilityRepository.DeleteFacility(FacilityId);
     }
 
-    public async Task<IEnumerable<Facility>> GetFacilities()
+    public async Task<IEnumerable<Facility>> GetFacilities() //done
     {
         return await _facilityRepository.GetFacilities();
     }
 
-    public async Task<Facility> GetFacilityById(Guid FacilityId)
+    public async Task<Facility> GetFacilityById(Guid FacilityId) //done
     {
         return await _facilityRepository.GetFacilityById(FacilityId);
     }

@@ -4,6 +4,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using FEM.Core.FacilityManagement.Application.DTO;
+using FEM.Core.FacilityManagement.Application.ResponseDTO;
 using FEM.Core.FacilityManagement.Domain.Models;
 
 namespace FEM.Core.FacilityManagement.Application.Interface
@@ -15,11 +16,11 @@ namespace FEM.Core.FacilityManagement.Application.Interface
 
         Task<Facility> GetFacilityById(Guid FacilityId);
 
-        Task<Facility> CreateFacility(RequestFacilityDTO requestFacilityDTO);
+        Task<Facility> CreateFacility(Facility facility);
 
-        Task<IEnumerable<Facility>> UpdateFacility(Guid FacilityId, RequestFacilityDTO requestFacilityDTO);
+        Task<Facility> UpdateFacility(Guid FacilityId, Facility updatedFacility);
 
-        Task<IEnumerable<Facility>> DeleteFacility(Guid FacilityId);
+        Task<bool> DeleteFacility(Guid FacilityId);
 
     }
 }

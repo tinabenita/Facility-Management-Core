@@ -1,7 +1,4 @@
-﻿using System.Diagnostics.Metrics;
-using System.Runtime.InteropServices;
-using System.Xml.Linq;
-using FEM.Core.FacilityManagement.Application.DTO;
+﻿using FEM.Core.FacilityManagement.Application.DTO;
 using FEM.Core.FacilityManagement.Application.Interface;
 using FEM.Core.FacilityManagement.Application.ResponseDTO;
 using FEM.Core.FacilityManagement.Domain.Models;
@@ -29,7 +26,7 @@ public class FacilityServices
             OrganizationId = requestFacilityDTO.OrganizationId,
         };
 
-        return await _facilityRepository.CreateFacility(requestFacilityDTO);
+        return await _facilityRepository.CreateFacility(newFacility);
     }
 
     public async Task<bool> DeleteFacility(Guid FacilityId) 
@@ -69,7 +66,7 @@ public class FacilityServices
         facility.OrganizationId = requestFacilityDTO.OrganizationId;
 
         // Update the facility in the repository
-        var updatedFacility = await _facilityRepository.UpdateFacility(FacilityId, requestFacilityDTO);
+        var updatedFacility = await _facilityRepository.UpdateFacility(FacilityId, facility);
 
         return new ResponseFacilityDTO
         {

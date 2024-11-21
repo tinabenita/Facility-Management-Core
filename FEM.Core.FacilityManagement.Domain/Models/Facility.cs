@@ -57,7 +57,7 @@ public class Facility
             {
                 throw new Exception("Street Address has insufficent characters");
             }
-            name = value;
+            streetAddress = value;
         }
     }
 

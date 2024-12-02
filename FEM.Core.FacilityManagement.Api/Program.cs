@@ -21,6 +21,16 @@ namespace FEM.Core.FacilityManagement.Api
             builder.Services.AddEndpointsApiExplorer();
             builder.Services.AddSwaggerGen();
 
+            builder.Services.AddCors(options =>
+            {
+                options.AddDefaultPolicy(builder =>
+                {
+                    builder.AllowAnyOrigin()
+                        .AllowAnyHeader()
+                        .AllowAnyMethod();
+                });
+            });
+
             builder.Services.AddDbContext<AppDbContext>(
                 options => options.UseNpgsql(builder.Configuration.GetConnectionString("DefaultConnection"))
             );
@@ -43,6 +53,7 @@ namespace FEM.Core.FacilityManagement.Api
 
             app.UseAuthorization();
 
+            app.UseCors();
 
             app.MapControllers();
 

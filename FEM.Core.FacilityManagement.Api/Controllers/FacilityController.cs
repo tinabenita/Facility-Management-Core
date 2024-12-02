@@ -36,7 +36,10 @@ public class FacilityController : ControllerBase
         {
             return NotFound();
         }
-        return Ok("Facility Deleted");
+        return Ok(new
+        {
+            message = "Deleted Successfully!"
+        });
     }
 
     [HttpGet]

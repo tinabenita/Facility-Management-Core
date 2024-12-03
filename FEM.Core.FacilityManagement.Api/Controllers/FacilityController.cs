@@ -61,6 +61,17 @@ public class FacilityController : ControllerBase
         return Ok(facility);
     }
 
+    [HttpGet("organization/{organizationId}")]
+    public async Task<ActionResult<IEnumerable<Facility>>> GetFacilitiesByOrgId(Guid organizationId)
+    {
+        var orgFacility = await _facilityServices.GetFacilitiesByOrgId(organizationId);
+        if (orgFacility == null)
+        {
+            return NotFound();
+        }
+        return Ok(orgFacility);
+    }
+
     [HttpPut("{facilityId}")]
     public async Task<ActionResult<ResponseFacilityDTO>> UpdateFacility(Guid facilityId, [FromBody] RequestFacilityDTO requestFacilityDTO)
     {

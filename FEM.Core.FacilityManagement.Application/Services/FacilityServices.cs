@@ -47,6 +47,11 @@ public class FacilityServices
         return await _facilityRepository.GetFacilityById(FacilityId);
     }
 
+    public async Task<List<Facility>> GetFacilitiesByOrgId(Guid OrganizationId)
+    {
+        return await _facilityRepository.GetFacilitiesByOrgId(OrganizationId);
+    }
+
     public async Task<ResponseFacilityDTO> UpdateFacility(Guid FacilityId, RequestFacilityDTO requestFacilityDTO)
     {
         // Fetch the facility by ID

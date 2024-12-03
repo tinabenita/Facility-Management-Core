@@ -16,6 +16,8 @@ namespace FEM.Core.FacilityManagement.Application.Interface
 
         Task<Facility> GetFacilityById(Guid FacilityId);
 
+        Task<List<Facility>> GetFacilitiesByOrgId(Guid OrganizationId);
+
         Task<Facility> CreateFacility(Facility facility);
 
         Task<Facility> UpdateFacility(Guid FacilityId, Facility updatedFacility);

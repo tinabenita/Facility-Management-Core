@@ -49,6 +49,8 @@ namespace FEM.Core.FacilityManagement.Api
                 app.UseSwaggerUI();
             }
 
+            //app.UseCors();
+
             app.UseHttpsRedirection();
 
             app.UseAuthorization();

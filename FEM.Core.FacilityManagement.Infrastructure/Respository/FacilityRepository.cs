@@ -52,6 +52,11 @@ internal class FacilityRepository : IFacilityRepository
         return await _appDbContext.Facilities.FindAsync(FacilityId);
     }
 
+    public async Task<List<Facility>> GetFacilitiesByOrgId(Guid OrganizationId)
+    {
+        return await _appDbContext.Facilities.Where(f => f.OrganizationId == OrganizationId).ToListAsync();
+    }
+
     public async Task<Facility> UpdateFacility(Guid FacilityId, Facility updatedFacility)
     {
         var facility = await _appDbContext.Facilities.FindAsync(FacilityId);

@@ -1,10 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-using FEM.Core.FacilityManagement.Application.DTO;
-using FEM.Core.FacilityManagement.Application.Interface;
+﻿using FEM.Core.FacilityManagement.Application.Interface;
 using FEM.Core.FacilityManagement.Domain.Models;
 using FEM.Core.FacilityManagement.Infrastructure.Data;
 using Microsoft.EntityFrameworkCore;
@@ -18,7 +12,7 @@ internal class FacilityRepository : IFacilityRepository
 
     public FacilityRepository(AppDbContext appDbContext)
     {
-        _appDbContext = appDbContext;   
+        _appDbContext = appDbContext;
     }
 
     public async Task<Facility> CreateFacility(Facility facility)
@@ -29,7 +23,7 @@ internal class FacilityRepository : IFacilityRepository
         await _appDbContext.SaveChangesAsync();
 
         return facility;
-        
+
     }
 
     public async Task<bool> DeleteFacility(Guid FacilityId)
@@ -67,5 +61,10 @@ internal class FacilityRepository : IFacilityRepository
 
         await _appDbContext.SaveChangesAsync();
         return facility;
+    }
+
+    public async Task<List<Guid>> GetFacilityIdsByOrgId(Guid orgId)
+    {
+        return await _appDbContext.Facilities.Where(a => a.OrganizationId == orgId).Select(x => x.FacilityId).ToListAsync();
     }
 }

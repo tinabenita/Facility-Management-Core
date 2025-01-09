@@ -5,7 +5,7 @@ using FEM.Core.FacilityManagement.Domain.Models;
 
 namespace FEM.Core.FacilityManagement.Application.Services;
 
-public class FacilityServices 
+public class FacilityServices
 {
     private readonly IFacilityRepository _facilityRepository;
 
@@ -29,7 +29,7 @@ public class FacilityServices
         return await _facilityRepository.CreateFacility(newFacility);
     }
 
-    public async Task<bool> DeleteFacility(Guid FacilityId) 
+    public async Task<bool> DeleteFacility(Guid FacilityId)
     {
         var deletedFacility = await _facilityRepository.GetFacilityById(FacilityId);
         if (deletedFacility == null) { return false; }
@@ -37,12 +37,12 @@ public class FacilityServices
         return await _facilityRepository.DeleteFacility(FacilityId);
     }
 
-    public async Task<IEnumerable<Facility>> GetFacilities() 
+    public async Task<IEnumerable<Facility>> GetFacilities()
     {
         return await _facilityRepository.GetFacilities();
     }
 
-    public async Task<Facility> GetFacilityById(Guid FacilityId) 
+    public async Task<Facility> GetFacilityById(Guid FacilityId)
     {
         return await _facilityRepository.GetFacilityById(FacilityId);
     }
@@ -82,5 +82,13 @@ public class FacilityServices
             PinCode = requestFacilityDTO.PinCode,
             organizationId = requestFacilityDTO.OrganizationId
         };
+    }
+
+    public async Task<List<Guid>> GetFacilitiesIdByOrgId(Guid orgId)
+    {
+        var facility = await _facilityRepository.GetFacilityIdsByOrgId(orgId);
+
+        return facility;
+
     }
 }

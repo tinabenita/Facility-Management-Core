@@ -1,10 +1,7 @@
 ﻿using FEM.Core.FacilityManagement.Application.DTO;
-using FEM.Core.FacilityManagement.Application.Interface;
 using FEM.Core.FacilityManagement.Application.ResponseDTO;
 using FEM.Core.FacilityManagement.Application.Services;
 using FEM.Core.FacilityManagement.Domain.Models;
-using FEM.Core.FacilityManagement.Infrastructure.Respository;
-using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 
 namespace FEM.Core.FacilityManagement.Api.Controllers;
@@ -82,4 +79,19 @@ public class FacilityController : ControllerBase
         }
         return Ok(updatedFacility);
     }
+
+
+    [ProducesResponseType(typeof(List<Guid>), StatusCodes.Status200OK)]
+    [ProducesResponseType(typeof(string), StatusCodes.Status400BadRequest)]
+    [HttpGet("facilityIds/{organizationId}")]
+    public async Task<ActionResult<IEnumerable<Facility>>> GetFacilityIdsByOrgId(Guid organizationId)
+    {
+        var orgFacility = await _facilityServices.GetFacilitiesIdByOrgId(organizationId);
+        if (orgFacility == null)
+        {
+            return NotFound("not found");
+        }
+        return Ok(orgFacility);
+    }
+
 }

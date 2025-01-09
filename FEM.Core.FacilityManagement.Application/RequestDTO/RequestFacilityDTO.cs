@@ -25,7 +25,7 @@ public class RequestFacilityDTO
     public string City { get; set; } = string.Empty;
 
     [Required]
-    [MinLength(3), MaxLength(30)]
+    [MinLength(2), MaxLength(30)]
     public string Country { get; set; } = string.Empty;
 
 

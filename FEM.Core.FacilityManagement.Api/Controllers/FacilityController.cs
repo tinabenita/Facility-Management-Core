@@ -2,6 +2,7 @@
 using FEM.Core.FacilityManagement.Application.ResponseDTO;
 using FEM.Core.FacilityManagement.Application.Services;
 using FEM.Core.FacilityManagement.Domain.Models;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
 namespace FEM.Core.FacilityManagement.Api.Controllers;
@@ -17,6 +18,7 @@ public class FacilityController : ControllerBase
         _facilityServices = facilityServices;
     }
 
+    [Authorize(Roles = ("superadmin, customeradmin"))]
     [HttpPost]
     public async Task<IActionResult> CreateFacility([FromBody] RequestFacilityDTO requestFacilityDTO)
     {
@@ -25,6 +27,7 @@ public class FacilityController : ControllerBase
     }
 
 
+    [Authorize(Roles = ("superadmin, customeradmin"))]
     [HttpDelete("{facilityId}")]
     public async Task<IActionResult> DeleteFacility(Guid facilityId)
     {
@@ -39,6 +42,7 @@ public class FacilityController : ControllerBase
         });
     }
 
+    [Authorize]
     [HttpGet]
     public async Task<ActionResult<IEnumerable<Facility>>> GetFacilities()
     {
@@ -46,7 +50,7 @@ public class FacilityController : ControllerBase
     }
 
 
-
+    [Authorize]
     [HttpGet("{facilityId}")]
     public async Task<ActionResult<IEnumerable<Facility>>> GetFacilityById(Guid facilityId)
     {
@@ -58,6 +62,7 @@ public class FacilityController : ControllerBase
         return Ok(facility);
     }
 
+    [Authorize]
     [HttpGet("organization/{organizationId}")]
     public async Task<ActionResult<IEnumerable<Facility>>> GetFacilitiesByOrgId(Guid organizationId)
     {
@@ -69,6 +74,7 @@ public class FacilityController : ControllerBase
         return Ok(orgFacility);
     }
 
+    [Authorize(Roles = ("superadmin, customeradmin"))]
     [HttpPut("{facilityId}")]
     public async Task<ActionResult<ResponseFacilityDTO>> UpdateFacility(Guid facilityId, [FromBody] RequestFacilityDTO requestFacilityDTO)
     {
@@ -81,6 +87,7 @@ public class FacilityController : ControllerBase
     }
 
 
+    [Authorize]
     [ProducesResponseType(typeof(List<Guid>), StatusCodes.Status200OK)]
     [ProducesResponseType(typeof(string), StatusCodes.Status400BadRequest)]
     [HttpGet("facilityIds/{organizationId}")]

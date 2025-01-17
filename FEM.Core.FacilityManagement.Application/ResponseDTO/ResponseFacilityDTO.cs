@@ -32,7 +32,7 @@ namespace FEM.Core.FacilityManagement.Application.ResponseDTO
 
 
         [Required]
-        public Guid organizationId { get; set; }
+        public Guid OrganizationId { get; set; }
 
     }
 }

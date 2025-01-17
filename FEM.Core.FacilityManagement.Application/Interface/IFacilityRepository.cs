@@ -7,15 +7,15 @@ namespace FEM.Core.FacilityManagement.Application.Interface
 
         Task<IEnumerable<Facility>> GetFacilities();
 
-        Task<Facility> GetFacilityById(Guid FacilityId);
+        Task<Facility> GetFacilityById(Guid facilityId);
 
-        Task<List<Facility>> GetFacilitiesByOrgId(Guid OrganizationId);
+        Task<List<Facility>> GetFacilitiesByOrgId(Guid organizationId);
 
         Task<Facility> CreateFacility(Facility facility);
 
-        Task<Facility> UpdateFacility(Guid FacilityId, Facility updatedFacility);
+        Task<Facility> UpdateFacility(Guid facilityId, Facility updatedFacility);
 
-        Task<bool> DeleteFacility(Guid FacilityId);
+        Task<bool> DeleteFacility(Guid facilityId);
 
         Task<List<Guid>> GetFacilityIdsByOrgId(Guid orgId);
 

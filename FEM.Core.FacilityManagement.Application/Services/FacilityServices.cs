@@ -22,7 +22,7 @@ public class FacilityServices
             StreetAddress = requestFacilityDTO.StreetAddress,
             City = requestFacilityDTO.City,
             Country = requestFacilityDTO.Country,
-            Pincode = requestFacilityDTO.PinCode,
+            PinCode = requestFacilityDTO.PinCode,
             OrganizationId = requestFacilityDTO.OrganizationId,
         };
 
@@ -67,7 +67,7 @@ public class FacilityServices
         facility.StreetAddress = requestFacilityDTO.StreetAddress;
         facility.City = requestFacilityDTO.City;
         facility.Country = requestFacilityDTO.Country;
-        facility.Pincode = requestFacilityDTO.PinCode;
+        facility.PinCode = requestFacilityDTO.PinCode;
         facility.OrganizationId = requestFacilityDTO.OrganizationId;
 
         // Update the facility in the repository
@@ -75,12 +75,12 @@ public class FacilityServices
 
         return new ResponseFacilityDTO
         {
-            Name = requestFacilityDTO.Name,
-            StreetAddress = requestFacilityDTO.StreetAddress,
-            City = requestFacilityDTO.City,
-            Country = requestFacilityDTO.Country,
-            PinCode = requestFacilityDTO.PinCode,
-            organizationId = requestFacilityDTO.OrganizationId
+            Name = updatedFacility.Name,
+            StreetAddress = updatedFacility.StreetAddress,
+            City = updatedFacility.City,
+            Country = updatedFacility.Country,
+            PinCode = updatedFacility.PinCode,
+            OrganizationId = updatedFacility.OrganizationId
         };
     }
 

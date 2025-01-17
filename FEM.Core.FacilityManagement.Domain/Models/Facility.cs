@@ -12,7 +12,10 @@ public class Facility
 
     public Guid FacilityId
     {
-        get { return facilityId; }
+        get 
+        { 
+            return facilityId; 
+        }
         set
         {
             if (value == Guid.Empty)
@@ -27,7 +30,10 @@ public class Facility
 
     public string Name
     {
-        get { return name; }
+        get 
+        { 
+            return name; 
+        }
         set
         {
             if (string.IsNullOrEmpty(value))
@@ -46,7 +52,10 @@ public class Facility
 
     public string StreetAddress
     {
-        get { return streetAddress; }
+        get 
+        { 
+            return streetAddress; 
+        }
         set
         {
             if (string.IsNullOrEmpty(value))
@@ -65,7 +74,10 @@ public class Facility
 
     public string City
     {
-        get { return city; }
+        get 
+        { 
+            return city; 
+        }
         set
         {
             if (value.Equals(Guid.Empty))
@@ -80,7 +92,10 @@ public class Facility
 
     public string Country
     {
-        get { return country; }
+        get 
+        { 
+            return country; 
+        }
         set
         {
             if (value.Equals(Guid.Empty))
@@ -93,9 +108,12 @@ public class Facility
 
     private string pincode = string.Empty;
 
-    public string Pincode
+    public string PinCode
     {
-        get { return pincode; }
+        get 
+        { 
+            return pincode; 
+        }
         set
         {
             if (value.Equals(Guid.Empty))
@@ -110,7 +128,10 @@ public class Facility
 
     public Guid OrganizationId
     {
-        get { return organizationId; }
+        get 
+        { 
+            return organizationId; 
+        }
         set
         {
             if (value == Guid.Empty)
@@ -118,6 +139,80 @@ public class Facility
                 organizationId = Guid.NewGuid();
             }
             organizationId = value;
+        }
+    }
+
+    private DateTime createdAt;
+
+    public DateTime CreatedAt
+    {
+        get
+        {
+            return createdAt;
+        }
+        set
+        {
+            createdAt = value;
+        }
+    }
+
+    private DateTime updatedAt;
+
+    public DateTime UpdatedAt
+    {
+        get
+        {
+            return updatedAt;
+        }
+        set
+        {
+            updatedAt = value;
+        }
+    }
+
+    private Guid createdUser;
+
+    public Guid CreatedUser
+    {
+        get
+        {
+            return createdUser;
+        }
+        set
+        {
+            if (value == Guid.Empty)
+                throw new ArgumentNullException("Created User cannot be empty.");
+            createdUser = value;
+        }
+    }
+
+    private Guid updatedUser;
+
+    public Guid UpdatedUser
+    {
+        get
+        {
+            return updatedUser;
+        }
+        set
+        {
+            if (value == Guid.Empty)
+                throw new ArgumentNullException("Updated User cannot be empty.");
+            updatedUser = value;
+        }
+    }
+
+    private bool isActive;
+
+    public bool IsActive
+    {
+        get
+        {
+            return isActive;
+        }
+        set
+        {
+            isActive = value;
         }
     }
 

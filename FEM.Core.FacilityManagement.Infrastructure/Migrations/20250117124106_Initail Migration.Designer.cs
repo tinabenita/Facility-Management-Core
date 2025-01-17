@@ -12,8 +12,8 @@ using Npgsql.EntityFrameworkCore.PostgreSQL.Metadata;
 namespace FEM.Core.FacilityManagement.Infrastructure.Migrations
 {
     [DbContext(typeof(AppDbContext))]
-    [Migration("20241120060328_Initial-migration")]
-    partial class Initialmigration
+    [Migration("20250117124106_Initail Migration")]
+    partial class InitailMigration
     {
         /// <inheritdoc />
         protected override void BuildTargetModel(ModelBuilder modelBuilder)
@@ -39,6 +39,17 @@ namespace FEM.Core.FacilityManagement.Infrastructure.Migrations
                         .IsRequired()
                         .HasColumnType("text");
 
+                    b.Property<DateTime>("CreatedAt")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("timestamp with time zone")
+                        .HasDefaultValueSql("NOW()");
+
+                    b.Property<Guid>("CreatedUser")
+                        .HasColumnType("uuid");
+
+                    b.Property<bool>("IsActive")
+                        .HasColumnType("boolean");
+
                     b.Property<string>("Name")
                         .IsRequired()
                         .HasColumnType("text");
@@ -46,7 +57,7 @@ namespace FEM.Core.FacilityManagement.Infrastructure.Migrations
                     b.Property<Guid>("OrganizationId")
                         .HasColumnType("uuid");
 
-                    b.Property<string>("Pincode")
+                    b.Property<string>("PinCode")
                         .IsRequired()
                         .HasColumnType("text");
 
@@ -54,9 +65,32 @@ namespace FEM.Core.FacilityManagement.Infrastructure.Migrations
                         .IsRequired()
                         .HasColumnType("text");
 
+                    b.Property<DateTime>("UpdatedAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<Guid>("UpdatedUser")
+                        .HasColumnType("uuid");
+
                     b.HasKey("FacilityId");
 
                     b.ToTable("Facilities");
+
+                    b.HasData(
+                        new
+                        {
+                            FacilityId = new Guid("2972805b-9112-4361-8db9-c5855927d5fe"),
+                            City = "Mangalore",
+                            Country = "India",
+                            CreatedAt = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            CreatedUser = new Guid("4d70dbab-6e7b-4b95-948c-a35f6eefd740"),
+                            IsActive = true,
+                            Name = "Citadel Mindspace",
+                            OrganizationId = new Guid("04ca782c-ad9d-4d37-a9a3-1b2e0ea7bedb"),
+                            PinCode = "575002",
+                            StreetAddress = "Yeyyadi",
+                            UpdatedAt = new DateTime(2025, 1, 17, 12, 41, 6, 190, DateTimeKind.Utc).AddTicks(5797),
+                            UpdatedUser = new Guid("4d70dbab-6e7b-4b95-948c-a35f6eefd740")
+                        });
                 });
 #pragma warning restore 612, 618
         }

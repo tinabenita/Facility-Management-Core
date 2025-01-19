@@ -29,7 +29,7 @@ public class RequestFacilityDTO
     public string PinCode { get; set; } = string.Empty;
 
     [Required]
-    public Guid OrganizatonId { get; set; }
+    public Guid OrganizationId { get; set; }
 
 
     [Required]

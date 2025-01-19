@@ -68,7 +68,7 @@ public class FacilityController : ControllerBase
 
     [Authorize]
     [HttpGet("organization/{organizationId}")]
-    public async Task<ActionResult<IEnumerable<Facility>>> GetFacilitiesByOrgId(Guid organizationId)
+    public async Task<ActionResult<IEnumerable<ResponseFacilityDTO>>> GetFacilitiesByOrgId(Guid organizationId)
     {
         var orgFacility = await _facilityServices.GetFacilitiesByOrgId(organizationId);
         if (orgFacility == null)

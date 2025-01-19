@@ -42,7 +42,7 @@ public class Facility
             }
             if (value.Length > 30 || value.Length < 3)
             {
-                throw new Exception("Facility name has insufficent characters");
+                throw new Exception("Facility name has insufficient characters");
             }
             name = value;
         }
@@ -64,7 +64,7 @@ public class Facility
             }
             if (value.Length > 40 || value.Length < 6)
             {
-                throw new Exception("Street Address has insufficent characters");
+                throw new Exception("Street Address has insufficient characters");
             }
             streetAddress = value;
         }
@@ -80,9 +80,9 @@ public class Facility
         }
         set
         {
-            if (value.Equals(Guid.Empty))
+            if (string.IsNullOrWhiteSpace(value))
             {
-                throw new ArgumentException("City field is required(0)");
+                throw new ArgumentException("City field is required.");
             }
             city = value;
         }
@@ -98,9 +98,9 @@ public class Facility
         }
         set
         {
-            if (value.Equals(Guid.Empty))
+            if (string.IsNullOrWhiteSpace(value))
             {
-                throw new ArgumentException("Country field is required(0)");
+                throw new ArgumentException("Country field is required.");
             }
             country = value;
         }
@@ -116,9 +116,9 @@ public class Facility
         }
         set
         {
-            if (value.Equals(Guid.Empty))
+            if (string.IsNullOrWhiteSpace(value))
             {
-                throw new ArgumentException("Pincode is required(0)");
+                throw new ArgumentException("Pincode field is required.");
             }
             pincode = value;
         }

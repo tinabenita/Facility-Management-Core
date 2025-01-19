@@ -41,6 +41,5 @@ namespace FEM.Core.FacilityManagement.Application.ResponseDTO
 
         [Required]
         public decimal TargetB { get; set; }
-
     }
 }

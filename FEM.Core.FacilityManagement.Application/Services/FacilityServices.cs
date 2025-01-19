@@ -121,7 +121,7 @@ public class FacilityServices
         if (facilitiesByOrgId == null)
             return null;
 
-        var response = facilitiesByOrgId.Select(facility => new ResponseFacilityDTO
+        return facilitiesByOrgId.Select(facility => new ResponseFacilityDTO
         {
             FacilityId = facility.FacilityId,
             Name = facility.Name,
@@ -134,7 +134,6 @@ public class FacilityServices
             TargetB = facility.TargetB
         }).ToList();
 
-        return response;
     }
 
     public async Task<ResponseFacilityDTO> UpdateFacility(string userId, Guid FacilityId, RequestFacilityDTO requestFacilityDTO)

@@ -33,6 +33,8 @@ namespace FEM.Core.FacilityManagement.Application.ResponseDTO
         [RegularExpression(@"^[a-zA-Z0-9]{3,6}$", ErrorMessage = "Please enter a valid Pin Code")]
         public string PinCode { get; set; } = string.Empty;
 
+        [Required]
+        public Guid OrganizationId { get; set; }
 
         [Required]
         public decimal TargetA { get; set; }

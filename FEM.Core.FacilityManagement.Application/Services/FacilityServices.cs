@@ -52,6 +52,7 @@ public class FacilityServices
             City = facility.City,
             Country = facility.Country,
             PinCode = facility.PinCode,
+            OrganizationId = facility.OrganizationId,
             TargetA = facility.TargetA,
             TargetB = facility.TargetB,
         };
@@ -84,6 +85,7 @@ public class FacilityServices
             City = facility.City,
             Country = facility.Country,
             PinCode = facility.PinCode,
+            OrganizationId = facility.OrganizationId,
             TargetA = facility.TargetA,
             TargetB = facility.TargetB
         });
@@ -104,6 +106,7 @@ public class FacilityServices
             City = facility.City,
             Country = facility.Country,
             PinCode = facility.PinCode,
+            OrganizationId = facility.OrganizationId,
             TargetA = facility.TargetA,
             TargetB = facility.TargetB
         };
@@ -126,6 +129,7 @@ public class FacilityServices
             City = facility.City,
             Country = facility.Country,
             PinCode = facility.PinCode,
+            OrganizationId = facility.OrganizationId,
             TargetA = facility.TargetA,
             TargetB = facility.TargetB
         }).ToList();
@@ -153,7 +157,7 @@ public class FacilityServices
         facility.City = requestFacilityDTO.City;
         facility.Country = requestFacilityDTO.Country;
         facility.PinCode = requestFacilityDTO.PinCode;
-        facility.OrganizationId = Guid.Parse(organizationId);
+        facility.OrganizationId = facility.OrganizationId;
         facility.CreatedUser = Guid.Parse(userId);
         facility.UpdatedUser = Guid.Parse(userId);
         facility.UpdatedAt = DateTime.UtcNow;
@@ -171,6 +175,7 @@ public class FacilityServices
             City = updatedFacility.City,
             Country = updatedFacility.Country,
             PinCode = updatedFacility.PinCode,
+            OrganizationId = updatedFacility.OrganizationId,
             TargetA = updatedFacility.TargetA,
             TargetB = updatedFacility.TargetB
         };

@@ -9,6 +9,9 @@ namespace FEM.Core.FacilityManagement.Application.ResponseDTO
 {
     public class ResponseFacilityDTO
     {
+        [Required]
+        public Guid FacilityId { get; set; }
+
 
         [Required]
         [MinLength(1), MaxLength(30)]
@@ -32,7 +35,10 @@ namespace FEM.Core.FacilityManagement.Application.ResponseDTO
 
 
         [Required]
-        public Guid OrganizationId { get; set; }
+        public decimal TargetA { get; set; }
+
+        [Required]
+        public decimal TargetB { get; set; }
 
     }
 }

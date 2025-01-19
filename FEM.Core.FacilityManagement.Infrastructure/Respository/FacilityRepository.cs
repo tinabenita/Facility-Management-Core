@@ -26,22 +26,26 @@ internal class FacilityRepository : IFacilityRepository
 
     }
 
-    public async Task<bool> DeleteFacility(Guid FacilityId)
+    public async Task<Facility> DeleteFacility(string userId, Guid FacilityId)
     {
         var facility = await _appDbContext.Facilities.FindAsync(FacilityId);
-        if (facility == null) return false;
+        if (facility == null) return null;
 
-        _appDbContext.Facilities.Remove(facility);
+        facility.IsActive = false;
+        facility.UpdatedUser = Guid.Parse(userId);
+        facility.UpdatedAt = DateTime.UtcNow;
+
+        _appDbContext.Facilities.Update(facility);
         await _appDbContext.SaveChangesAsync();
-        return true;
+        return facility;
     }
 
     public async Task<IEnumerable<Facility>> GetFacilities()
     {
-        return await _appDbContext.Facilities.ToListAsync();
+        return await _appDbContext.Facilities.Where(facility => facility.IsActive == true).OrderByDescending(facility => facility.UpdatedAt).ToListAsync();
     }
 
-    public async Task<Facility> GetFacilityById(Guid FacilityId)
+    public async Task<Facility?> GetFacilityById(Guid FacilityId)
     {
         return await _appDbContext.Facilities.FindAsync(FacilityId);
     }
@@ -56,7 +60,6 @@ internal class FacilityRepository : IFacilityRepository
         var facility = await _appDbContext.Facilities.FindAsync(FacilityId);
         if (facility == null) return null;
 
-        // Update fields
         _appDbContext.Entry(facility).CurrentValues.SetValues(updatedFacility);
 
         await _appDbContext.SaveChangesAsync();
@@ -66,5 +69,10 @@ internal class FacilityRepository : IFacilityRepository
     public async Task<List<Guid>> GetFacilityIdsByOrgId(Guid orgId)
     {
         return await _appDbContext.Facilities.Where(a => a.OrganizationId == orgId).Select(x => x.FacilityId).ToListAsync();
+    }
+
+    public async Task<Facility?> GetFacilityByName(string Name)
+    {
+        return await _appDbContext.Facilities.FirstOrDefaultAsync(f => f.Name == Name);
     }
 }

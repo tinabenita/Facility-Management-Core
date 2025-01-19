@@ -37,6 +37,8 @@ namespace FEM.Core.FacilityManagement.Infrastructure.Data
                     CreatedUser = Guid.Parse("4d70dbab-6e7b-4b95-948c-a35f6eefd740"),
                     UpdatedUser = Guid.Parse("4d70dbab-6e7b-4b95-948c-a35f6eefd740"),
                     UpdatedAt = DateTime.UtcNow,
+                    TargetA = 1000.05m,
+                    TargetB = 10000.18m,
                     IsActive = true
                 });
         }

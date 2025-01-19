@@ -12,7 +12,7 @@ using Npgsql.EntityFrameworkCore.PostgreSQL.Metadata;
 namespace FEM.Core.FacilityManagement.Infrastructure.Migrations
 {
     [DbContext(typeof(AppDbContext))]
-    [Migration("20250117124106_Initail Migration")]
+    [Migration("20250118133357_Initail Migration")]
     partial class InitailMigration
     {
         /// <inheritdoc />
@@ -65,6 +65,12 @@ namespace FEM.Core.FacilityManagement.Infrastructure.Migrations
                         .IsRequired()
                         .HasColumnType("text");
 
+                    b.Property<decimal>("TargetA")
+                        .HasColumnType("numeric");
+
+                    b.Property<decimal>("TargetB")
+                        .HasColumnType("numeric");
+
                     b.Property<DateTime>("UpdatedAt")
                         .HasColumnType("timestamp with time zone");
 
@@ -88,7 +94,9 @@ namespace FEM.Core.FacilityManagement.Infrastructure.Migrations
                             OrganizationId = new Guid("04ca782c-ad9d-4d37-a9a3-1b2e0ea7bedb"),
                             PinCode = "575002",
                             StreetAddress = "Yeyyadi",
-                            UpdatedAt = new DateTime(2025, 1, 17, 12, 41, 6, 190, DateTimeKind.Utc).AddTicks(5797),
+                            TargetA = 1000.05m,
+                            TargetB = 10000.18m,
+                            UpdatedAt = new DateTime(2025, 1, 18, 13, 33, 56, 610, DateTimeKind.Utc).AddTicks(6403),
                             UpdatedUser = new Guid("4d70dbab-6e7b-4b95-948c-a35f6eefd740")
                         });
                 });

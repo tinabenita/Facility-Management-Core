@@ -1,4 +1,5 @@
-﻿using FEM.Core.FacilityManagement.Application.DTO;
+﻿using System.Security.Claims;
+using FEM.Core.FacilityManagement.Application.DTO;
 using FEM.Core.FacilityManagement.Application.ResponseDTO;
 using FEM.Core.FacilityManagement.Application.Services;
 using FEM.Core.FacilityManagement.Domain.Models;
@@ -19,10 +20,13 @@ public class FacilityController : ControllerBase
     }
 
     [Authorize(Roles = ("superadmin, customeradmin"))]
-    [HttpPost]
+    [HttpPost("addFacility")]
     public async Task<IActionResult> CreateFacility([FromBody] RequestFacilityDTO requestFacilityDTO)
     {
-        var createdFacility = await _facilityServices.CreateFacility(requestFacilityDTO);
+        string userId = User.FindFirstValue("Id")!;
+        string organizationId = User.FindFirstValue("OrganizationId")!;
+
+        var createdFacility = await _facilityServices.CreateFacility(userId, organizationId, requestFacilityDTO);
         return CreatedAtAction(nameof(GetFacilityById), new { facilityId = createdFacility.FacilityId }, createdFacility);
     }
 
@@ -31,28 +35,29 @@ public class FacilityController : ControllerBase
     [HttpDelete("{facilityId}")]
     public async Task<IActionResult> DeleteFacility(Guid facilityId)
     {
-        var deletedFacility = await _facilityServices.DeleteFacility(facilityId);
-        if (!deletedFacility)
+        string userId = User.FindFirstValue("Id")!;
+        var deletedFacility = await _facilityServices.DeleteFacility(userId, facilityId);
+        if (deletedFacility == null)
         {
             return NotFound();
         }
         return Ok(new
         {
-            message = "Deleted Successfully!"
+            message = $"{deletedFacility.Name} is Deleted Successfully!"
         });
     }
 
     [Authorize]
-    [HttpGet]
-    public async Task<ActionResult<IEnumerable<Facility>>> GetFacilities()
+    [HttpGet("getAllFacility")]
+    public async Task<ActionResult<IEnumerable<ResponseFacilityDTO>>> GetFacilities()
     {
         return Ok(await _facilityServices.GetFacilities());
     }
 
 
     [Authorize]
-    [HttpGet("{facilityId}")]
-    public async Task<ActionResult<IEnumerable<Facility>>> GetFacilityById(Guid facilityId)
+    [HttpGet("getFacility/{facilityId}")]
+    public async Task<ActionResult<IEnumerable<ResponseFacilityDTO>>> GetFacilityById(Guid facilityId)
     {
         var facility = await _facilityServices.GetFacilityById(facilityId);
         if (facility == null)
@@ -75,10 +80,12 @@ public class FacilityController : ControllerBase
     }
 
     [Authorize(Roles = ("superadmin, customeradmin"))]
-    [HttpPut("{facilityId}")]
+    [HttpPut("updateFacility/{facilityId}")]
     public async Task<ActionResult<ResponseFacilityDTO>> UpdateFacility(Guid facilityId, [FromBody] RequestFacilityDTO requestFacilityDTO)
     {
-        var updatedFacility = await _facilityServices.UpdateFacility(facilityId, requestFacilityDTO);
+        string userId = User.FindFirstValue("Id")!;
+        string organizationId = User.FindFirstValue("OrganizationId")!;
+        var updatedFacility = await _facilityServices.UpdateFacility(userId,organizationId,  facilityId, requestFacilityDTO);
         if (updatedFacility == null)
         {
             return NotFound();

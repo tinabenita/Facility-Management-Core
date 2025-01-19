@@ -30,6 +30,9 @@ public class RequestFacilityDTO
 
 
     [Required]
-    public Guid OrganizationId { get; set; }
+    public decimal TargetA { get; set; }
+
+    [Required]
+    public decimal TargetB { get; set; }
 
 }

@@ -142,6 +142,42 @@ public class Facility
         }
     }
 
+    private decimal targetA;
+
+    public decimal TargetA
+    {
+        get 
+        { 
+            return targetA; 
+        }
+        set 
+        {
+            if (value == 0)
+                throw new ArgumentNullException("Target A cannot be Zero");
+
+            targetA = value; 
+        }
+    }
+
+
+    private decimal targetB;
+
+    public decimal TargetB
+    {
+        get
+        {
+            return targetB;
+        }
+        set
+        {
+            if (value == 0)
+                throw new ArgumentNullException("Target B cannot be Zero");
+
+            targetB = value;
+        }
+    }
+
+
     private DateTime createdAt;
 
     public DateTime CreatedAt

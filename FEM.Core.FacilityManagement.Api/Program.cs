@@ -1,3 +1,4 @@
+using FEM.Core.FacilityManagement.Api.Extensions;
 using FEM.Core.FacilityManagement.Application.Interface;
 using FEM.Core.FacilityManagement.Application.Services;
 using FEM.Core.FacilityManagement.Infrastructure.Data;
@@ -6,6 +7,7 @@ using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.IdentityModel.Tokens;
 using Microsoft.OpenApi.Models;
+using Serilog;
 
 namespace FEM.Core.FacilityManagement.Api
 {
@@ -90,7 +92,22 @@ namespace FEM.Core.FacilityManagement.Api
             };
         });
 
+            builder.Services.AddProblemDetails();
 
+
+            builder.Services.AddSingleton<GlobalExceptionHandler>(sp =>
+            {
+                var logger = sp.GetRequiredService<ILogger<GlobalExceptionHandler>>();
+                return new GlobalExceptionHandler(logger);
+            });
+
+            builder.Services.AddExceptionHandler<GlobalExceptionHandler>();
+
+            builder.Host.UseSerilog((context, services, configuration) =>
+            {
+                configuration.ReadFrom.Configuration(context.Configuration);
+                configuration.ReadFrom.Services(services);
+            });
 
 
 
@@ -115,6 +132,8 @@ namespace FEM.Core.FacilityManagement.Api
             app.UseAuthentication();
 
             app.UseHttpsRedirection();
+
+            app.UseExceptionHandler();
 
             app.UseAuthorization();
 

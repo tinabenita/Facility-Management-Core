@@ -1,4 +1,6 @@
-﻿using FEM.Core.FacilityManagement.Application.DTO;
+﻿using System.Net.Http.Headers;
+using FEM.Core.FacilityManagement.Application.DTO;
+using FEM.Core.FacilityManagement.Application.Extensions;
 using FEM.Core.FacilityManagement.Application.Interface;
 using FEM.Core.FacilityManagement.Application.ResponseDTO;
 using FEM.Core.FacilityManagement.Domain.Models;
@@ -14,8 +16,15 @@ public class FacilityServices
         _facilityRepository = facilityRepository;
     }
 
-    public async Task<Facility> CreateFacility(RequestFacilityDTO requestFacilityDTO)
+    public async Task<ResponseFacilityDTO> CreateFacility(string userId,string organizationId, RequestFacilityDTO requestFacilityDTO)
     {
+        var existingFacility = await _facilityRepository.GetFacilityByName(requestFacilityDTO.Name);
+
+        if (existingFacility != null)
+        {
+            throw new ConflictException("An organization with this name already exists.");
+        }
+
         Facility newFacility = new Facility
         {
             Name = requestFacilityDTO.Name,
@@ -23,38 +32,109 @@ public class FacilityServices
             City = requestFacilityDTO.City,
             Country = requestFacilityDTO.Country,
             PinCode = requestFacilityDTO.PinCode,
-            OrganizationId = requestFacilityDTO.OrganizationId,
+            OrganizationId = Guid.Parse(organizationId),
+            CreatedUser = Guid.Parse(userId),
+            UpdatedUser = Guid.Parse(userId),
+            UpdatedAt = DateTime.UtcNow,
+            TargetA = requestFacilityDTO.TargetA,
+            TargetB = requestFacilityDTO.TargetB,
+            IsActive = true
+
         };
 
-        return await _facilityRepository.CreateFacility(newFacility);
+        var facility =  await _facilityRepository.CreateFacility(newFacility);
+
+        return new ResponseFacilityDTO
+        {
+            FacilityId = facility.FacilityId,
+            Name = facility.Name,
+            StreetAddress = facility.StreetAddress,
+            City = facility.City,
+            Country = facility.Country,
+            PinCode = facility.PinCode,
+            TargetA = facility.TargetA,
+            TargetB = facility.TargetB,
+        };
     }
 
-    public async Task<bool> DeleteFacility(Guid FacilityId)
+    public async Task<ResponseFacilityDTO> DeleteFacility(string userId, Guid FacilityId)
     {
-        var deletedFacility = await _facilityRepository.GetFacilityById(FacilityId);
-        if (deletedFacility == null) { return false; }
+        var facility = await _facilityRepository.GetFacilityById(FacilityId);
+        if (facility == null) 
+            return null; 
 
-        return await _facilityRepository.DeleteFacility(FacilityId);
+        
+        var deletedFacility = await _facilityRepository.DeleteFacility(userId,FacilityId);
+
+        return new ResponseFacilityDTO
+        {
+            Name = deletedFacility.Name,
+        };
+       
     }
 
-    public async Task<IEnumerable<Facility>> GetFacilities()
+    public async Task<IEnumerable<ResponseFacilityDTO>> GetFacilities()
     {
-        return await _facilityRepository.GetFacilities();
+        var facilities = await _facilityRepository.GetFacilities();
+        return facilities.Select(facility => new ResponseFacilityDTO
+        {
+            FacilityId = facility.FacilityId,
+            Name = facility.Name,
+            StreetAddress = facility.StreetAddress,
+            City = facility.City,
+            Country = facility.Country,
+            PinCode = facility.PinCode,
+            TargetA = facility.TargetA,
+            TargetB = facility.TargetB
+        });
     }
 
-    public async Task<Facility> GetFacilityById(Guid FacilityId)
+    public async Task<ResponseFacilityDTO> GetFacilityById(Guid FacilityId)
     {
-        return await _facilityRepository.GetFacilityById(FacilityId);
+        var facility = await _facilityRepository.GetFacilityById(FacilityId);
+
+        if(facility == null)
+            return null;
+
+        var response = new ResponseFacilityDTO
+        {
+            FacilityId = facility.FacilityId,
+            Name = facility.Name,
+            StreetAddress = facility.StreetAddress,
+            City = facility.City,
+            Country = facility.Country,
+            PinCode = facility.PinCode,
+            TargetA = facility.TargetA,
+            TargetB = facility.TargetB
+        };
+
+        return response;
     }
 
-    public async Task<List<Facility>> GetFacilitiesByOrgId(Guid OrganizationId)
+    public async Task<List<ResponseFacilityDTO>> GetFacilitiesByOrgId(Guid OrganizationId)
     {
-        return await _facilityRepository.GetFacilitiesByOrgId(OrganizationId);
+        var facilitiesByOrgId = await _facilityRepository.GetFacilitiesByOrgId(OrganizationId);
+
+        if (facilitiesByOrgId == null)
+            return null;
+
+        var response = facilitiesByOrgId.Select(facility => new ResponseFacilityDTO
+        {
+            FacilityId = facility.FacilityId,
+            Name = facility.Name,
+            StreetAddress = facility.StreetAddress,
+            City = facility.City,
+            Country = facility.Country,
+            PinCode = facility.PinCode,
+            TargetA = facility.TargetA,
+            TargetB = facility.TargetB
+        }).ToList();
+
+        return response;
     }
 
-    public async Task<ResponseFacilityDTO> UpdateFacility(Guid FacilityId, RequestFacilityDTO requestFacilityDTO)
+    public async Task<ResponseFacilityDTO> UpdateFacility(string userId,string organizationId, Guid FacilityId, RequestFacilityDTO requestFacilityDTO)
     {
-        // Fetch the facility by ID
         var facility = await _facilityRepository.GetFacilityById(FacilityId);
 
         if (facility == null)
@@ -62,25 +142,37 @@ public class FacilityServices
             return null;
         }
 
-        // Update entity fields from DTO
+        var existingFacility = await _facilityRepository.GetFacilityByName(requestFacilityDTO.Name);
+        if (existingFacility != null && existingFacility.FacilityId != facility.FacilityId)
+        {
+            throw new ConflictException("An organization with this name already exists.");
+        }
+        
         facility.Name = requestFacilityDTO.Name;
         facility.StreetAddress = requestFacilityDTO.StreetAddress;
         facility.City = requestFacilityDTO.City;
         facility.Country = requestFacilityDTO.Country;
         facility.PinCode = requestFacilityDTO.PinCode;
-        facility.OrganizationId = requestFacilityDTO.OrganizationId;
+        facility.OrganizationId = Guid.Parse(organizationId);
+        facility.CreatedUser = Guid.Parse(userId);
+        facility.UpdatedUser = Guid.Parse(userId);
+        facility.UpdatedAt = DateTime.UtcNow;
+        facility.TargetA = requestFacilityDTO.TargetA;
+        facility.TargetB = requestFacilityDTO.TargetB;
 
         // Update the facility in the repository
         var updatedFacility = await _facilityRepository.UpdateFacility(FacilityId, facility);
 
         return new ResponseFacilityDTO
         {
+            FacilityId = updatedFacility.FacilityId,
             Name = updatedFacility.Name,
             StreetAddress = updatedFacility.StreetAddress,
             City = updatedFacility.City,
             Country = updatedFacility.Country,
             PinCode = updatedFacility.PinCode,
-            OrganizationId = updatedFacility.OrganizationId
+            TargetA = updatedFacility.TargetA,
+            TargetB = updatedFacility.TargetB
         };
     }
 

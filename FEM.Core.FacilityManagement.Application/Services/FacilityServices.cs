@@ -137,7 +137,7 @@ public class FacilityServices
         return response;
     }
 
-    public async Task<ResponseFacilityDTO> UpdateFacility(string userId, Guid FacilityId, RequestFacilityDTO requestFacilityDTO)
+    public async Task<ResponseFacilityDTO> UpdateFacility(string userId,string organizationId, Guid FacilityId, RequestFacilityDTO requestFacilityDTO)
     {
         var facility = await _facilityRepository.GetFacilityById(FacilityId);
 
@@ -149,7 +149,7 @@ public class FacilityServices
         var existingFacility = await _facilityRepository.GetFacilityByName(requestFacilityDTO.Name);
         if (existingFacility != null && existingFacility.FacilityId != facility.FacilityId)
         {
-            throw new ConflictException("An Facility with this name already exists.");
+            throw new ConflictException("An organization with this name already exists.");
         }
         
         facility.Name = requestFacilityDTO.Name;

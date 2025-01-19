@@ -1,6 +1,6 @@
 namespace FEM.Core.FacilityManagement.Domain.Test
 {
-    public class UnitTest1
+    public class DomainTest
     {
         [Fact]
         public void Test1()

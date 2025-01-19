@@ -45,18 +45,6 @@ namespace FEM.Core.FacilityManagement.Api.Extensions
                     _logger.LogError("{FilePath}: FUnction-> {MemberName}:{LineNumber} Data Not Found. Error: {Detail}", filePath, memberName, lineNumber, exception.Message);
                     break;
 
-                case DbUpdateException dbUpdateException:
-                    if (dbUpdateException.InnerException is PostgresException postgresException &&
-                        postgresException.SqlState == "23505")
-                    {
-                        problemDetails.Status = (int)HttpStatusCode.Conflict;
-                        problemDetails.Title = "Unique Constraint Violation";
-                        problemDetails.Detail = "The email address already exists.";
-                        _logger.LogError("{FilePath}: Function-> {MemberName}:{LineNumber} Unique Constraint Violation. Error: {Detail}", filePath, memberName, lineNumber, problemDetails.Detail);
-                        break;
-                    }
-                    goto default;
-
                 default:
                     problemDetails.Status = (int)HttpStatusCode.InternalServerError;
                     problemDetails.Title = "Internal Server Error";

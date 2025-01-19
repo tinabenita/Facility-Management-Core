@@ -28,6 +28,9 @@ public class RequestFacilityDTO
     [RegularExpression(@"^[a-zA-Z0-9]{3,6}$", ErrorMessage = "Please enter a valid Postal Code")]
     public string PinCode { get; set; } = string.Empty;
 
+    [Required]
+    public Guid OrganizatonId { get; set; }
+
 
     [Required]
     public decimal TargetA { get; set; }

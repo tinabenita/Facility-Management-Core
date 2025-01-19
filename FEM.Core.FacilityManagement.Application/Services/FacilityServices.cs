@@ -157,7 +157,7 @@ public class FacilityServices
         facility.City = requestFacilityDTO.City;
         facility.Country = requestFacilityDTO.Country;
         facility.PinCode = requestFacilityDTO.PinCode;
-        facility.OrganizationId = facility.OrganizationId;
+        facility.OrganizationId = requestFacilityDTO.OrganizatonId;
         facility.CreatedUser = Guid.Parse(userId);
         facility.UpdatedUser = Guid.Parse(userId);
         facility.UpdatedAt = DateTime.UtcNow;

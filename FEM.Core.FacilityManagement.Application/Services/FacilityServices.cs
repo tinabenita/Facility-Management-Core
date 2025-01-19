@@ -16,7 +16,7 @@ public class FacilityServices
         _facilityRepository = facilityRepository;
     }
 
-    public async Task<ResponseFacilityDTO> CreateFacility(string userId,string organizationId, RequestFacilityDTO requestFacilityDTO)
+    public async Task<ResponseFacilityDTO> CreateFacility(string userId, RequestFacilityDTO requestFacilityDTO)
     {
         var existingFacility = await _facilityRepository.GetFacilityByName(requestFacilityDTO.Name);
 
@@ -32,7 +32,7 @@ public class FacilityServices
             City = requestFacilityDTO.City,
             Country = requestFacilityDTO.Country,
             PinCode = requestFacilityDTO.PinCode,
-            OrganizationId = Guid.Parse(organizationId),
+            OrganizationId = requestFacilityDTO.OrganizationId,
             CreatedUser = Guid.Parse(userId),
             UpdatedUser = Guid.Parse(userId),
             UpdatedAt = DateTime.UtcNow,
@@ -137,7 +137,7 @@ public class FacilityServices
         return response;
     }
 
-    public async Task<ResponseFacilityDTO> UpdateFacility(string userId,string organizationId, Guid FacilityId, RequestFacilityDTO requestFacilityDTO)
+    public async Task<ResponseFacilityDTO> UpdateFacility(string userId, Guid FacilityId, RequestFacilityDTO requestFacilityDTO)
     {
         var facility = await _facilityRepository.GetFacilityById(FacilityId);
 

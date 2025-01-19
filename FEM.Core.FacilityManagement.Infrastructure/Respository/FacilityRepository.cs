@@ -73,6 +73,6 @@ internal class FacilityRepository : IFacilityRepository
 
     public async Task<Facility?> GetFacilityByName(string Name)
     {
-        return await _appDbContext.Facilities.FirstOrDefaultAsync(f => f.Name == Name);
+        return await _appDbContext.Facilities.Where(f => f.IsActive == true).FirstOrDefaultAsync(f => f.Name == Name);
     }
 }

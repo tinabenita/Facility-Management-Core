@@ -84,8 +84,7 @@ public class FacilityController : ControllerBase
     public async Task<ActionResult<ResponseFacilityDTO>> UpdateFacility(Guid facilityId, [FromBody] RequestFacilityDTO requestFacilityDTO)
     {
         string userId = User.FindFirstValue("Id")!;
-        string organizationId = User.FindFirstValue("OrganizationId")!;
-        var updatedFacility = await _facilityServices.UpdateFacility(userId,organizationId,  facilityId, requestFacilityDTO);
+        var updatedFacility = await _facilityServices.UpdateFacility(userId,  facilityId, requestFacilityDTO);
         if (updatedFacility == null)
         {
             return NotFound();

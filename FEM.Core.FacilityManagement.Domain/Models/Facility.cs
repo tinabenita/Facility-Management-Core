@@ -136,7 +136,7 @@ public class Facility
         {
             if (value == Guid.Empty)
             {
-                organizationId = Guid.NewGuid();
+                throw new ArgumentException("OrganizationId is required");
             }
             organizationId = value;
         }

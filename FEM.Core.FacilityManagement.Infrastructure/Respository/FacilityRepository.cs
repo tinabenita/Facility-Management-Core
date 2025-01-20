@@ -52,7 +52,7 @@ internal class FacilityRepository : IFacilityRepository
 
     public async Task<List<Facility>> GetFacilitiesByOrgId(Guid OrganizationId)
     {
-        return await _appDbContext.Facilities.Where(f => f.OrganizationId == OrganizationId).ToListAsync();
+        return await _appDbContext.Facilities.Where(f => f.OrganizationId == OrganizationId && f.IsActive == true).OrderByDescending(facility => facility.UpdatedAt).ToListAsync();
     }
 
     public async Task<Facility> UpdateFacility(Guid FacilityId, Facility updatedFacility)

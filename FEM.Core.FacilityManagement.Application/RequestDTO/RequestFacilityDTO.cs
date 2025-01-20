@@ -33,9 +33,11 @@ public class RequestFacilityDTO
 
 
     [Required]
+    [Range(1,10000000)]
     public decimal TargetA { get; set; }
 
     [Required]
+    [Range(1,10000000)]
     public decimal TargetB { get; set; }
 
 }

@@ -25,6 +25,9 @@ public class FacilityServices
             throw new ConflictException("An organization with this name already exists.");
         }
 
+        if (requestFacilityDTO.TargetB < requestFacilityDTO.TargetA)
+            throw new ConflictException("Target B should be greater than Target A");
+
         Facility newFacility = new Facility
         {
             Name = requestFacilityDTO.Name,
@@ -150,7 +153,10 @@ public class FacilityServices
         {
             throw new ConflictException("An organization with this name already exists.");
         }
-        
+
+        if (requestFacilityDTO.TargetB < requestFacilityDTO.TargetA)
+            throw new ConflictException("Target B should be greater than Target A");
+
         facility.Name = requestFacilityDTO.Name;
         facility.StreetAddress = requestFacilityDTO.StreetAddress;
         facility.City = requestFacilityDTO.City;

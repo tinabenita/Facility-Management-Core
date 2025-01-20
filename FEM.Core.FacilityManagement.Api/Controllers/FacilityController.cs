@@ -47,7 +47,7 @@ public class FacilityController : ControllerBase
     }
 
     [Authorize]
-    [HttpGet("getAllFacility")]
+    [HttpGet("getAllFacilities")]
     public async Task<ActionResult<IEnumerable<ResponseFacilityDTO>>> GetFacilities()
     {
         return Ok(await _facilityServices.GetFacilities());

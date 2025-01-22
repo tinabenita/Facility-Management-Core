@@ -108,8 +108,10 @@ public class FacilityController : ControllerBase
 
     [Authorize]
     [HttpGet("getTagetValues/{facilityId}")]
+    [ProducesResponseType(typeof(ResponeTargetDto), StatusCodes.Status200OK)]
+    [ProducesResponseType(typeof(string), StatusCodes.Status404NotFound)]
 
-    public async Task<ActionResult<IEnumerable<ResponeTargetDto>>> GetTargetsForFacility(Guid facilityId)
+    public async Task<ActionResult<ResponeTargetDto>> GetTargetsForFacility(Guid facilityId)
     {
         var facility = await _facilityServices.GetTargetFacility(facilityId);
 

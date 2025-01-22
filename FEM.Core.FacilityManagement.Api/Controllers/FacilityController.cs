@@ -106,5 +106,20 @@ public class FacilityController : ControllerBase
         return Ok(orgFacility);
     }
 
+    [Authorize]
+    [HttpGet("getTagetValues/{facilityId}")]
+
+    public async Task<ActionResult<IEnumerable<ResponeTargetDto>>> GetTargetsForFacility(Guid facilityId)
+    {
+        var facility = await _facilityServices.GetTargetFacility(facilityId);
+
+        if(facility == null)
+        {
+            return NotFound("Facility not found");
+        }
+
+        return Ok(facility);
+    }
+
 }
   

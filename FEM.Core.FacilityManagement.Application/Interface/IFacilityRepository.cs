@@ -21,5 +21,7 @@ namespace FEM.Core.FacilityManagement.Application.Interface
 
         Task<Facility> GetFacilityByName(string Name);
 
+        Task<Facility> GetTargetFacility(Guid facilityId);
+
     }
 }

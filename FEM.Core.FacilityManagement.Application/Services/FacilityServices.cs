@@ -61,14 +61,14 @@ public class FacilityServices
         };
     }
 
-    public async Task<ResponseFacilityDTO> DeleteFacility(string userId, Guid FacilityId)
+    public async Task<ResponseFacilityDTO> DeleteFacility(string userId, Guid facilityId)
     {
-        var facility = await _facilityRepository.GetFacilityById(FacilityId);
+        var facility = await _facilityRepository.GetFacilityById(facilityId);
         if (facility == null) 
             return null; 
 
         
-        var deletedFacility = await _facilityRepository.DeleteFacility(userId,FacilityId);
+        var deletedFacility = await _facilityRepository.DeleteFacility(userId,facilityId);
 
         return new ResponseFacilityDTO
         {
@@ -94,9 +94,9 @@ public class FacilityServices
         });
     }
 
-    public async Task<ResponseFacilityDTO> GetFacilityById(Guid FacilityId)
+    public async Task<ResponseFacilityDTO> GetFacilityById(Guid facilityId)
     {
-        var facility = await _facilityRepository.GetFacilityById(FacilityId);
+        var facility = await _facilityRepository.GetFacilityById(facilityId);
 
         if(facility == null)
             return null;
@@ -115,6 +115,25 @@ public class FacilityServices
         };
 
         return response;
+    }
+
+
+    public async Task<ResponeTargetDto> GetTargetFacility(Guid facilityId)
+    {
+        var facility = await _facilityRepository.GetTargetFacility(facilityId);
+
+        if(facility == null)
+        {
+            return null;
+        }
+
+        var resposne = new ResponeTargetDto
+        {
+            FacilityId = facility.FacilityId,
+            TargetA = facility.TargetA,
+            TargetB = facility.TargetB
+        };
+        return resposne;
     }
 
     public async Task<List<ResponseFacilityDTO>> GetFacilitiesByOrgId(Guid OrganizationId)

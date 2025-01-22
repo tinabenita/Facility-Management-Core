@@ -1,4 +1,5 @@
-﻿using FEM.Core.FacilityManagement.Application.Interface;
+﻿using System.Xml.Linq;
+using FEM.Core.FacilityManagement.Application.Interface;
 using FEM.Core.FacilityManagement.Domain.Models;
 using FEM.Core.FacilityManagement.Infrastructure.Data;
 using Microsoft.EntityFrameworkCore;
@@ -74,5 +75,10 @@ internal class FacilityRepository : IFacilityRepository
     public async Task<Facility?> GetFacilityByName(string Name)
     {
         return await _appDbContext.Facilities.Where(f => f.IsActive == true).FirstOrDefaultAsync(f => f.Name == Name);
+    }
+
+    public async Task<Facility?> GetTargetFacility(Guid facilityId)
+    {
+        return await _appDbContext.Facilities.Where(f => f.IsActive == true).FirstOrDefaultAsync(f => f.FacilityId == facilityId);
     }
 }

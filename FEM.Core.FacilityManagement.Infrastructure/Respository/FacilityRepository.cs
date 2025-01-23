@@ -81,4 +81,21 @@ internal class FacilityRepository : IFacilityRepository
     {
         return await _appDbContext.Facilities.Where(f => f.IsActive == true).FirstOrDefaultAsync(f => f.FacilityId == facilityId);
     }
+
+    public async Task<List<Facility>> DeleteFacilityByOrgId(Guid organizationId)
+    {
+        var facilities = await _appDbContext.Facilities.Where(f => f.OrganizationId == organizationId && f.IsActive == true).ToListAsync();
+
+        if (!facilities.Any())
+            return null;
+
+        foreach(var facility in facilities)
+        {
+            facility.IsActive = false;
+        }
+        await _appDbContext.SaveChangesAsync();
+
+        return facilities;
+
+    }
 }

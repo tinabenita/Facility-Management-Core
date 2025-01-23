@@ -77,6 +77,23 @@ public class FacilityServices
        
     }
 
+    public async Task<List<ResponseDeleteByOrg>> DeleteFacilitiesByOrgId(Guid organizationId)
+    {
+        var facilities = await _facilityRepository.DeleteFacilityByOrgId(organizationId);
+
+        if (facilities == null)
+            return null;
+
+        var facilityNames = facilities.Select(f => new ResponseDeleteByOrg
+        {
+            FacilityId = f.FacilityId,
+            Name = f.Name,
+            OrganizationId = f.OrganizationId
+        }).ToList();
+
+        return facilityNames;
+    }
+
     public async Task<IEnumerable<ResponseFacilityDTO>> GetFacilities()
     {
         var facilities = await _facilityRepository.GetFacilities();

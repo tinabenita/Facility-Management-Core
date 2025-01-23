@@ -56,7 +56,7 @@ public class FacilityController : ControllerBase
 
     [Authorize]
     [HttpGet("getFacility/{facilityId}")]
-    public async Task<ActionResult<IEnumerable<ResponseFacilityDTO>>> GetFacilityById(Guid facilityId)
+    public async Task<ActionResult<ResponseFacilityDTO>> GetFacilityById(Guid facilityId)
     {
         var facility = await _facilityServices.GetFacilityById(facilityId);
         if (facility == null)
@@ -123,5 +123,20 @@ public class FacilityController : ControllerBase
         return Ok(facility);
     }
 
+    [Authorize]
+    [HttpDelete("deleteByOrgId/{organizationId}")]
+    [ProducesResponseType(typeof(List<ResponseDeleteByOrg>), StatusCodes.Status200OK)]
+    [ProducesResponseType(typeof(string), StatusCodes.Status404NotFound)]
+    public async Task<ActionResult<ResponseDeleteByOrg>> DeleteFacilitiesByOrgId(Guid organizationId)
+    {
+        var facility = await _facilityServices.DeleteFacilitiesByOrgId(organizationId);
+
+        if (facility == null)
+        {
+            return NotFound("Facility not found");
+        }
+
+        return Ok(facility);
+    }
 }
   

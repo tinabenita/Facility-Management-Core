@@ -23,5 +23,7 @@ namespace FEM.Core.FacilityManagement.Application.Interface
 
         Task<Facility> GetTargetFacility(Guid facilityId);
 
+        Task<List<Facility>> DeleteFacilityByOrgId(Guid organizationId);
+
     }
 }

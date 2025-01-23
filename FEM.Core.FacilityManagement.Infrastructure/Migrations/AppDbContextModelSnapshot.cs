@@ -81,7 +81,7 @@ namespace FEM.Core.FacilityManagement.Infrastructure.Migrations
                     b.HasData(
                         new
                         {
-                            FacilityId = new Guid("2972805b-9112-4361-8db9-c5855927d5fe"),
+                            FacilityId = new Guid("3fa85f64-5717-4562-b3fc-2c963f66afa6"),
                             City = "Mangalore",
                             Country = "India",
                             CreatedAt = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
@@ -93,7 +93,7 @@ namespace FEM.Core.FacilityManagement.Infrastructure.Migrations
                             StreetAddress = "Yeyyadi",
                             TargetA = 1000.05m,
                             TargetB = 10000.18m,
-                            UpdatedAt = new DateTime(2025, 1, 18, 13, 33, 56, 610, DateTimeKind.Utc).AddTicks(6403),
+                            UpdatedAt = new DateTime(2025, 1, 23, 9, 25, 46, 788, DateTimeKind.Utc).AddTicks(8535),
                             UpdatedUser = new Guid("4d70dbab-6e7b-4b95-948c-a35f6eefd740")
                         });
                 });

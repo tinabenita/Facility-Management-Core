@@ -6,7 +6,7 @@ using Microsoft.EntityFrameworkCore.Migrations;
 namespace FEM.Core.FacilityManagement.Infrastructure.Migrations
 {
     /// <inheritdoc />
-    public partial class InitailMigration : Migration
+    public partial class seeddata : Migration
     {
         /// <inheritdoc />
         protected override void Up(MigrationBuilder migrationBuilder)
@@ -38,7 +38,7 @@ namespace FEM.Core.FacilityManagement.Infrastructure.Migrations
             migrationBuilder.InsertData(
                 table: "Facilities",
                 columns: new[] { "FacilityId", "City", "Country", "CreatedUser", "IsActive", "Name", "OrganizationId", "PinCode", "StreetAddress", "TargetA", "TargetB", "UpdatedAt", "UpdatedUser" },
-                values: new object[] { new Guid("2972805b-9112-4361-8db9-c5855927d5fe"), "Mangalore", "India", new Guid("4d70dbab-6e7b-4b95-948c-a35f6eefd740"), true, "Citadel Mindspace", new Guid("04ca782c-ad9d-4d37-a9a3-1b2e0ea7bedb"), "575002", "Yeyyadi", 1000.05m, 10000.18m, new DateTime(2025, 1, 18, 13, 33, 56, 610, DateTimeKind.Utc).AddTicks(6403), new Guid("4d70dbab-6e7b-4b95-948c-a35f6eefd740") });
+                values: new object[] { new Guid("3fa85f64-5717-4562-b3fc-2c963f66afa6"), "Mangalore", "India", new Guid("4d70dbab-6e7b-4b95-948c-a35f6eefd740"), true, "Citadel Mindspace", new Guid("04ca782c-ad9d-4d37-a9a3-1b2e0ea7bedb"), "575002", "Yeyyadi", 1000.05m, 10000.18m, new DateTime(2025, 1, 23, 9, 25, 46, 788, DateTimeKind.Utc).AddTicks(8535), new Guid("4d70dbab-6e7b-4b95-948c-a35f6eefd740") });
         }
 
         /// <inheritdoc />

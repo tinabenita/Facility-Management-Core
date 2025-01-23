@@ -27,7 +27,7 @@ namespace FEM.Core.FacilityManagement.Infrastructure.Data
             modelBuilder.Entity<Facility>()
                 .HasData(new Facility
                 {
-                    FacilityId = Guid.Parse("2972805b-9112-4361-8db9-c5855927d5fe"),
+                    FacilityId = Guid.Parse("3fa85f64-5717-4562-b3fc-2c963f66afa6"),
                     Name = "Citadel Mindspace",
                     StreetAddress = "Yeyyadi",
                     City = "Mangalore",

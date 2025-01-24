@@ -5,7 +5,6 @@ namespace FEM.Core.FacilityManagement.Application.DTO;
 public class RequestFacilityDTO
 {
 
-
     [Required]
     [MinLength(1), MaxLength(30)]
     public string Name { get; set; } = string.Empty;

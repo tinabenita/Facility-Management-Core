@@ -12,8 +12,8 @@ using Npgsql.EntityFrameworkCore.PostgreSQL.Metadata;
 namespace FEM.Core.FacilityManagement.Infrastructure.Migrations
 {
     [DbContext(typeof(AppDbContext))]
-    [Migration("20250123095728_updated dbcontext")]
-    partial class updateddbcontext
+    [Migration("20250124094749_Initial Migration")]
+    partial class InitialMigration
     {
         /// <inheritdoc />
         protected override void BuildTargetModel(ModelBuilder modelBuilder)
@@ -96,7 +96,7 @@ namespace FEM.Core.FacilityManagement.Infrastructure.Migrations
                             StreetAddress = "Yeyyadi",
                             TargetA = 1000.05m,
                             TargetB = 10000.18m,
-                            UpdatedAt = new DateTime(2025, 1, 23, 9, 57, 27, 845, DateTimeKind.Utc).AddTicks(4705),
+                            UpdatedAt = new DateTime(2025, 1, 24, 9, 47, 48, 883, DateTimeKind.Utc).AddTicks(9623),
                             UpdatedUser = new Guid("4d70dbab-6e7b-4b95-948c-a35f6eefd740")
                         },
                         new
@@ -113,7 +113,7 @@ namespace FEM.Core.FacilityManagement.Infrastructure.Migrations
                             StreetAddress = "Bejai kapikad",
                             TargetA = 2000.05m,
                             TargetB = 30000.18m,
-                            UpdatedAt = new DateTime(2025, 1, 23, 9, 57, 27, 845, DateTimeKind.Utc).AddTicks(4742),
+                            UpdatedAt = new DateTime(2025, 1, 24, 9, 47, 48, 883, DateTimeKind.Utc).AddTicks(9639),
                             UpdatedUser = new Guid("4d70dbab-6e7b-4b95-948c-a35f6eefd740")
                         },
                         new
@@ -130,7 +130,7 @@ namespace FEM.Core.FacilityManagement.Infrastructure.Migrations
                             StreetAddress = "Bejai kapikad",
                             TargetA = 2000.05m,
                             TargetB = 30000.18m,
-                            UpdatedAt = new DateTime(2025, 1, 23, 9, 57, 27, 845, DateTimeKind.Utc).AddTicks(4756),
+                            UpdatedAt = new DateTime(2025, 1, 24, 9, 47, 48, 883, DateTimeKind.Utc).AddTicks(9643),
                             UpdatedUser = new Guid("4d70dbab-6e7b-4b95-948c-a35f6eefd740")
                         },
                         new
@@ -147,7 +147,7 @@ namespace FEM.Core.FacilityManagement.Infrastructure.Migrations
                             StreetAddress = "Bejai kapikad",
                             TargetA = 30000.05m,
                             TargetB = 40000.18m,
-                            UpdatedAt = new DateTime(2025, 1, 23, 9, 57, 27, 845, DateTimeKind.Utc).AddTicks(4767),
+                            UpdatedAt = new DateTime(2025, 1, 24, 9, 47, 48, 883, DateTimeKind.Utc).AddTicks(9647),
                             UpdatedUser = new Guid("4d70dbab-6e7b-4b95-948c-a35f6eefd740")
                         },
                         new
@@ -164,7 +164,7 @@ namespace FEM.Core.FacilityManagement.Infrastructure.Migrations
                             StreetAddress = "Yeyyadi",
                             TargetA = 36700.05m,
                             TargetB = 45700.18m,
-                            UpdatedAt = new DateTime(2025, 1, 23, 9, 57, 27, 845, DateTimeKind.Utc).AddTicks(4778),
+                            UpdatedAt = new DateTime(2025, 1, 24, 9, 47, 48, 883, DateTimeKind.Utc).AddTicks(9651),
                             UpdatedUser = new Guid("4d70dbab-6e7b-4b95-948c-a35f6eefd740")
                         });
                 });

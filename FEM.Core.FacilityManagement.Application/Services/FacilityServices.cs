@@ -77,21 +77,9 @@ public class FacilityServices
        
     }
 
-    public async Task<List<ResponseDeleteByOrg>> DeleteFacilitiesByOrgId(Guid organizationId)
+    public async Task<List<string>> DeleteFacilitiesByOrgId(Guid organizationId)
     {
-        var facilities = await _facilityRepository.DeleteFacilityByOrgId(organizationId);
-
-        if (facilities == null)
-            return null;
-
-        var facilityNames = facilities.Select(f => new ResponseDeleteByOrg
-        {
-            FacilityId = f.FacilityId,
-            Name = f.Name,
-            OrganizationId = f.OrganizationId
-        }).ToList();
-
-        return facilityNames;
+        return await _facilityRepository.DeleteFacilityByOrgId(organizationId);
     }
 
     public async Task<IEnumerable<ResponseFacilityDTO>> GetFacilities()
@@ -153,9 +141,9 @@ public class FacilityServices
         return resposne;
     }
 
-    public async Task<List<ResponseFacilityDTO>> GetFacilitiesByOrgId(Guid OrganizationId)
+    public async Task<List<ResponseFacilityDTO>> GetFacilitiesByOrgId(Guid organizationId)
     {
-        var facilitiesByOrgId = await _facilityRepository.GetFacilitiesByOrgId(OrganizationId);
+        var facilitiesByOrgId = await _facilityRepository.GetFacilitiesByOrgId(organizationId);
 
         if (facilitiesByOrgId == null)
             return null;
@@ -175,9 +163,9 @@ public class FacilityServices
 
     }
 
-    public async Task<ResponseFacilityDTO> UpdateFacility(string userId, Guid FacilityId, RequestFacilityDTO requestFacilityDTO)
+    public async Task<ResponseFacilityDTO> UpdateFacility(string userId, Guid facilityId, RequestFacilityDTO requestFacilityDTO)
     {
-        var facility = await _facilityRepository.GetFacilityById(FacilityId);
+        var facility = await _facilityRepository.GetFacilityById(facilityId);
 
         if (facility == null)
         {
@@ -206,7 +194,7 @@ public class FacilityServices
         facility.TargetB = requestFacilityDTO.TargetB;
 
         // Update the facility in the repository
-        var updatedFacility = await _facilityRepository.UpdateFacility(FacilityId, facility);
+        var updatedFacility = await _facilityRepository.UpdateFacility(facilityId, facility);
 
         return new ResponseFacilityDTO
         {
@@ -222,9 +210,9 @@ public class FacilityServices
         };
     }
 
-    public async Task<List<Guid>> GetFacilitiesIdByOrgId(Guid orgId)
+    public async Task<List<Guid>> GetFacilitiesIdByOrgId(Guid organizationId)
     {
-        var facility = await _facilityRepository.GetFacilityIdsByOrgId(orgId);
+        var facility = await _facilityRepository.GetFacilityIdsByOrgId(organizationId);
 
         return facility;
 

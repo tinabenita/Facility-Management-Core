@@ -31,7 +31,7 @@ public class FacilityController : ControllerBase
 
 
     [Authorize(Roles = ("superadmin, customeradmin"))]
-    [HttpDelete("{facilityId}")]
+    [HttpDelete("deleteFacility/{facilityId}")]
     public async Task<IActionResult> DeleteFacility(Guid facilityId)
     {
         string userId = User.FindFirstValue("Id")!;
@@ -55,7 +55,7 @@ public class FacilityController : ControllerBase
 
 
     [Authorize]
-    [HttpGet("getFacility/{facilityId}")]
+    [HttpGet("getFacilityByFacilityId/{facilityId}")]
     public async Task<ActionResult<ResponseFacilityDTO>> GetFacilityById(Guid facilityId)
     {
         var facility = await _facilityServices.GetFacilityById(facilityId);
@@ -67,7 +67,7 @@ public class FacilityController : ControllerBase
     }
 
     [Authorize]
-    [HttpGet("organization/{organizationId}")]
+    [HttpGet("getFacilitiesByOrganizationId/{organizationId}")]
     public async Task<ActionResult<IEnumerable<ResponseFacilityDTO>>> GetFacilitiesByOrgId(Guid organizationId)
     {
         var orgFacility = await _facilityServices.GetFacilitiesByOrgId(organizationId);
@@ -79,7 +79,7 @@ public class FacilityController : ControllerBase
     }
 
     [Authorize(Roles = ("superadmin, customeradmin"))]
-    [HttpPut("updateFacility/{facilityId}")]
+    [HttpPut("updateFacilityByFacilityId/{facilityId}")]
     public async Task<ActionResult<ResponseFacilityDTO>> UpdateFacility(Guid facilityId, [FromBody] RequestFacilityDTO requestFacilityDTO)
     {
         string userId = User.FindFirstValue("Id")!;
@@ -95,7 +95,7 @@ public class FacilityController : ControllerBase
     [Authorize]
     [ProducesResponseType(typeof(List<Guid>), StatusCodes.Status200OK)]
     [ProducesResponseType(typeof(string), StatusCodes.Status400BadRequest)]
-    [HttpGet("facilityIds/{organizationId}")]
+    [HttpGet("getOnlyFacilityIds/{organizationId}")]
     public async Task<ActionResult<IEnumerable<Facility>>> GetFacilityIdsByOrgId(Guid organizationId)
     {
         var orgFacility = await _facilityServices.GetFacilitiesIdByOrgId(organizationId);
@@ -124,17 +124,11 @@ public class FacilityController : ControllerBase
     }
 
     [Authorize]
-    [HttpDelete("deleteByOrgId/{organizationId}")]
-    [ProducesResponseType(typeof(List<ResponseDeleteByOrg>), StatusCodes.Status200OK)]
-    [ProducesResponseType(typeof(string), StatusCodes.Status404NotFound)]
-    public async Task<ActionResult<ResponseDeleteByOrg>> DeleteFacilitiesByOrgId(Guid organizationId)
+    [HttpDelete("deleteByOrganizationId")]
+    [ProducesResponseType(typeof(List<string>), StatusCodes.Status200OK)]
+    public async Task<ActionResult<List<string>>> DeleteFacilitiesByOrgId(Guid organizationId)
     {
-        var facility = await _facilityServices.DeleteFacilitiesByOrgId(organizationId);
-
-        if (facility == null)
-        {
-            return NotFound("Facility not found");
-        }
+        List<string> facility = await _facilityServices.DeleteFacilitiesByOrgId(organizationId);
 
         return Ok(facility);
     }

@@ -27,9 +27,9 @@ internal class FacilityRepository : IFacilityRepository
 
     }
 
-    public async Task<Facility> DeleteFacility(string userId, Guid FacilityId)
+    public async Task<Facility> DeleteFacility(string userId, Guid facilityId)
     {
-        var facility = await _appDbContext.Facilities.FindAsync(FacilityId);
+        var facility = await _appDbContext.Facilities.FindAsync(facilityId);
         if (facility == null) return null;
 
         facility.IsActive = false;
@@ -46,19 +46,19 @@ internal class FacilityRepository : IFacilityRepository
         return await _appDbContext.Facilities.Where(facility => facility.IsActive == true).OrderByDescending(facility => facility.UpdatedAt).ToListAsync();
     }
 
-    public async Task<Facility?> GetFacilityById(Guid FacilityId)
+    public async Task<Facility?> GetFacilityById(Guid facilityId)
     {
-        return await _appDbContext.Facilities.FindAsync(FacilityId);
+        return await _appDbContext.Facilities.FindAsync(facilityId);
     }
 
-    public async Task<List<Facility>> GetFacilitiesByOrgId(Guid OrganizationId)
+    public async Task<List<Facility>> GetFacilitiesByOrgId(Guid organizationId)
     {
-        return await _appDbContext.Facilities.Where(f => f.OrganizationId == OrganizationId && f.IsActive == true).OrderByDescending(facility => facility.UpdatedAt).ToListAsync();
+        return await _appDbContext.Facilities.Where(f => f.OrganizationId == organizationId && f.IsActive == true).OrderByDescending(facility => facility.UpdatedAt).ToListAsync();
     }
 
-    public async Task<Facility> UpdateFacility(Guid FacilityId, Facility updatedFacility)
+    public async Task<Facility> UpdateFacility(Guid facilityId, Facility updatedFacility)
     {
-        var facility = await _appDbContext.Facilities.FindAsync(FacilityId);
+        var facility = await _appDbContext.Facilities.FindAsync(facilityId);
         if (facility == null) return null;
 
         _appDbContext.Entry(facility).CurrentValues.SetValues(updatedFacility);
@@ -67,14 +67,14 @@ internal class FacilityRepository : IFacilityRepository
         return facility;
     }
 
-    public async Task<List<Guid>> GetFacilityIdsByOrgId(Guid orgId)
+    public async Task<List<Guid>> GetFacilityIdsByOrgId(Guid organizationId)
     {
-        return await _appDbContext.Facilities.Where(a => a.OrganizationId == orgId).Select(x => x.FacilityId).ToListAsync();
+        return await _appDbContext.Facilities.Where(a => a.OrganizationId == organizationId).Select(x => x.FacilityId).ToListAsync();
     }
 
-    public async Task<Facility?> GetFacilityByName(string Name)
+    public async Task<Facility?> GetFacilityByName(string name)
     {
-        return await _appDbContext.Facilities.Where(f => f.IsActive == true).FirstOrDefaultAsync(f => f.Name == Name);
+        return await _appDbContext.Facilities.Where(f => f.IsActive == true).FirstOrDefaultAsync(f => f.Name == name);
     }
 
     public async Task<Facility?> GetTargetFacility(Guid facilityId)
@@ -82,20 +82,18 @@ internal class FacilityRepository : IFacilityRepository
         return await _appDbContext.Facilities.Where(f => f.IsActive == true).FirstOrDefaultAsync(f => f.FacilityId == facilityId);
     }
 
-    public async Task<List<Facility>> DeleteFacilityByOrgId(Guid organizationId)
+    public async Task<List<string>> DeleteFacilityByOrgId(Guid organizationId)
     {
-        var facilities = await _appDbContext.Facilities.Where(f => f.OrganizationId == organizationId && f.IsActive == true).ToListAsync();
+        using var transaction = await _appDbContext.Database.BeginTransactionAsync();
 
-        if (!facilities.Any())
-            return null;
+        List<string> facilityIds = await _appDbContext.Facilities.Where(f => f.OrganizationId == organizationId && f.IsActive == true).Select(f => f.FacilityId.ToString()).ToListAsync();
 
-        foreach(var facility in facilities)
-        {
-            facility.IsActive = false;
-        }
-        await _appDbContext.SaveChangesAsync();
+        await _appDbContext.Facilities
+            .Where(f => f.OrganizationId == organizationId && f.IsActive == true)
+            .ExecuteUpdateAsync(setters => setters.SetProperty(u => u.IsActive, false));
 
-        return facilities;
+        await transaction.CommitAsync();
 
+        return facilityIds;
     }
 }

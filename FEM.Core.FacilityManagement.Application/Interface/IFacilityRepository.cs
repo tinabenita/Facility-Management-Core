@@ -17,13 +17,13 @@ namespace FEM.Core.FacilityManagement.Application.Interface
 
         Task<Facility> DeleteFacility(string userId, Guid facilityId);
 
-        Task<List<Guid>> GetFacilityIdsByOrgId(Guid orgId);
+        Task<List<Guid>> GetFacilityIdsByOrgId(Guid organizationId);
 
-        Task<Facility> GetFacilityByName(string Name);
+        Task<Facility> GetFacilityByName(string name);
 
         Task<Facility> GetTargetFacility(Guid facilityId);
 
-        Task<List<Facility>> DeleteFacilityByOrgId(Guid organizationId);
+        Task<List<string>> DeleteFacilityByOrgId(Guid organizationId);
 
     }
 }

@@ -29,6 +29,7 @@ namespace FEM.Core.FacilityManagement.Infrastructure.Data
                 {
                     FacilityId = Guid.Parse("3fa85f64-5717-4562-b3fc-2c963f66afa6"),
                     Name = "Citadel Mindspace",
+                    LowercaseName = "citadel mindspace",
                     StreetAddress = "Yeyyadi",
                     City = "Mangaluru",
                     Country = "India",
@@ -45,6 +46,7 @@ namespace FEM.Core.FacilityManagement.Infrastructure.Data
                 {
                     FacilityId = Guid.Parse("915839a2-81c2-4e9d-9bc5-3adefd8bc042"),
                     Name = "Vertex",
+                    LowercaseName = "vertex",
                     StreetAddress = "Bejai kapikad",
                     City = "Mangaluru",
                     Country = "India",
@@ -61,6 +63,7 @@ namespace FEM.Core.FacilityManagement.Infrastructure.Data
                 {
                     FacilityId = Guid.Parse("6cac4006-1b4f-40b6-a5c1-058be939d499"),
                     Name = "Ajanta",
+                    LowercaseName = "ajanta",
                     StreetAddress = "Bejai kapikad",
                     City = "Mangaluru",
                     Country = "India",
@@ -77,6 +80,7 @@ namespace FEM.Core.FacilityManagement.Infrastructure.Data
                 {
                     FacilityId = Guid.Parse("d559d7b2-d604-4d0f-980f-994961afa4a3"),
                     Name = "Ashoka",
+                    LowercaseName = "ashoka",
                     StreetAddress = "Bejai kapikad",
                     City = "Mangaluru",
                     Country = "India",
@@ -93,6 +97,7 @@ namespace FEM.Core.FacilityManagement.Infrastructure.Data
                 {
                     FacilityId = Guid.Parse("e20b26fb-7f15-4386-9c3c-649d6474e506"),
                     Name = "Citrus",
+                    LowercaseName = "citrus",
                     StreetAddress = "Yeyyadi",
                     City = "Mangaluru",
                     Country = "India",

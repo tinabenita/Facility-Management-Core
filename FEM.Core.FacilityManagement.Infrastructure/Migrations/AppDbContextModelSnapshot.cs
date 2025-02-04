@@ -47,6 +47,10 @@ namespace FEM.Core.FacilityManagement.Infrastructure.Migrations
                     b.Property<bool>("IsActive")
                         .HasColumnType("boolean");
 
+                    b.Property<string>("LowercaseName")
+                        .IsRequired()
+                        .HasColumnType("text");
+
                     b.Property<string>("Name")
                         .IsRequired()
                         .HasColumnType("text");
@@ -82,86 +86,91 @@ namespace FEM.Core.FacilityManagement.Infrastructure.Migrations
                         new
                         {
                             FacilityId = new Guid("3fa85f64-5717-4562-b3fc-2c963f66afa6"),
-                            City = "Mangalore",
+                            City = "Mangaluru",
                             Country = "India",
                             CreatedAt = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             CreatedUser = new Guid("4d70dbab-6e7b-4b95-948c-a35f6eefd740"),
                             IsActive = true,
+                            LowercaseName = "citadel mindspace",
                             Name = "Citadel Mindspace",
                             OrganizationId = new Guid("04ca782c-ad9d-4d37-a9a3-1b2e0ea7bedb"),
                             PinCode = "575002",
                             StreetAddress = "Yeyyadi",
                             TargetA = 1000.05m,
                             TargetB = 10000.18m,
-                            UpdatedAt = new DateTime(2025, 1, 24, 9, 47, 48, 883, DateTimeKind.Utc).AddTicks(9623),
+                            UpdatedAt = new DateTime(2025, 2, 4, 9, 19, 0, 248, DateTimeKind.Utc).AddTicks(6488),
                             UpdatedUser = new Guid("4d70dbab-6e7b-4b95-948c-a35f6eefd740")
                         },
                         new
                         {
                             FacilityId = new Guid("915839a2-81c2-4e9d-9bc5-3adefd8bc042"),
-                            City = "Mangalore",
+                            City = "Mangaluru",
                             Country = "India",
                             CreatedAt = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             CreatedUser = new Guid("4d70dbab-6e7b-4b95-948c-a35f6eefd740"),
                             IsActive = true,
+                            LowercaseName = "vertex",
                             Name = "Vertex",
                             OrganizationId = new Guid("3fd97970-0b96-4cbd-bd71-a61adbeefc03"),
                             PinCode = "575002",
                             StreetAddress = "Bejai kapikad",
                             TargetA = 2000.05m,
                             TargetB = 30000.18m,
-                            UpdatedAt = new DateTime(2025, 1, 24, 9, 47, 48, 883, DateTimeKind.Utc).AddTicks(9639),
+                            UpdatedAt = new DateTime(2025, 2, 4, 9, 19, 0, 248, DateTimeKind.Utc).AddTicks(6509),
                             UpdatedUser = new Guid("4d70dbab-6e7b-4b95-948c-a35f6eefd740")
                         },
                         new
                         {
                             FacilityId = new Guid("6cac4006-1b4f-40b6-a5c1-058be939d499"),
-                            City = "Mangalore",
+                            City = "Mangaluru",
                             Country = "India",
                             CreatedAt = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             CreatedUser = new Guid("4d70dbab-6e7b-4b95-948c-a35f6eefd740"),
                             IsActive = true,
+                            LowercaseName = "ajanta",
                             Name = "Ajanta",
                             OrganizationId = new Guid("3fd97970-0b96-4cbd-bd71-a61adbeefc03"),
                             PinCode = "575002",
                             StreetAddress = "Bejai kapikad",
                             TargetA = 2000.05m,
                             TargetB = 30000.18m,
-                            UpdatedAt = new DateTime(2025, 1, 24, 9, 47, 48, 883, DateTimeKind.Utc).AddTicks(9643),
+                            UpdatedAt = new DateTime(2025, 2, 4, 9, 19, 0, 248, DateTimeKind.Utc).AddTicks(6518),
                             UpdatedUser = new Guid("4d70dbab-6e7b-4b95-948c-a35f6eefd740")
                         },
                         new
                         {
                             FacilityId = new Guid("d559d7b2-d604-4d0f-980f-994961afa4a3"),
-                            City = "Mangalore",
+                            City = "Mangaluru",
                             Country = "India",
                             CreatedAt = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             CreatedUser = new Guid("4d70dbab-6e7b-4b95-948c-a35f6eefd740"),
                             IsActive = true,
+                            LowercaseName = "ashoka",
                             Name = "Ashoka",
                             OrganizationId = new Guid("1e3ae92b-1838-4e10-936c-00d387dc28bc"),
                             PinCode = "575002",
                             StreetAddress = "Bejai kapikad",
                             TargetA = 30000.05m,
                             TargetB = 40000.18m,
-                            UpdatedAt = new DateTime(2025, 1, 24, 9, 47, 48, 883, DateTimeKind.Utc).AddTicks(9647),
+                            UpdatedAt = new DateTime(2025, 2, 4, 9, 19, 0, 248, DateTimeKind.Utc).AddTicks(6524),
                             UpdatedUser = new Guid("4d70dbab-6e7b-4b95-948c-a35f6eefd740")
                         },
                         new
                         {
                             FacilityId = new Guid("e20b26fb-7f15-4386-9c3c-649d6474e506"),
-                            City = "Mangalore",
+                            City = "Mangaluru",
                             Country = "India",
                             CreatedAt = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             CreatedUser = new Guid("4d70dbab-6e7b-4b95-948c-a35f6eefd740"),
                             IsActive = true,
+                            LowercaseName = "citrus",
                             Name = "Citrus",
                             OrganizationId = new Guid("1e3ae92b-1838-4e10-936c-00d387dc28bc"),
                             PinCode = "575002",
                             StreetAddress = "Yeyyadi",
                             TargetA = 36700.05m,
                             TargetB = 45700.18m,
-                            UpdatedAt = new DateTime(2025, 1, 24, 9, 47, 48, 883, DateTimeKind.Utc).AddTicks(9651),
+                            UpdatedAt = new DateTime(2025, 2, 4, 9, 19, 0, 248, DateTimeKind.Utc).AddTicks(6531),
                             UpdatedUser = new Guid("4d70dbab-6e7b-4b95-948c-a35f6eefd740")
                         });
                 });

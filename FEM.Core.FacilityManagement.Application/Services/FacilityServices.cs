@@ -18,11 +18,11 @@ public class FacilityServices
 
     public async Task<ResponseFacilityDTO> CreateFacility(string userId, RequestFacilityDTO requestFacilityDTO)
     {
-        var existingFacility = await _facilityRepository.GetFacilityByName(requestFacilityDTO.Name);
+        var existingFacility = await _facilityRepository.GetFacilityByName(requestFacilityDTO.Name.ToLower());
 
         if (existingFacility != null)
         {
-            throw new ConflictException("An organization with this name already exists.");
+            throw new ConflictException("An facility with this name already exists.");
         }
 
         if (requestFacilityDTO.TargetB < requestFacilityDTO.TargetA)
@@ -30,6 +30,7 @@ public class FacilityServices
 
         Facility newFacility = new Facility
         {
+            LowercaseName = requestFacilityDTO.Name.ToLower(),
             Name = requestFacilityDTO.Name,
             StreetAddress = requestFacilityDTO.StreetAddress,
             City = requestFacilityDTO.City,

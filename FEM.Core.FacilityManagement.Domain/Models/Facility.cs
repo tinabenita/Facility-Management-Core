@@ -48,6 +48,21 @@ public class Facility
         }
     }
 
+    private string lowercaseName = string.Empty;
+
+    public string LowercaseName
+    {
+        get 
+        { 
+            return lowercaseName; 
+        }
+        set 
+        { 
+            lowercaseName = value; 
+        }
+    }
+
+
     private string streetAddress = string.Empty;
 
     public string StreetAddress

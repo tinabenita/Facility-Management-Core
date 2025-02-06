@@ -72,11 +72,6 @@ internal class FacilityRepository : IFacilityRepository
         return await _appDbContext.Facilities.Where(a => a.OrganizationId == organizationId).Select(x => x.FacilityId).ToListAsync();
     }
 
-    public async Task<Facility?> GetFacilityByName(string name)
-    {
-        return await _appDbContext.Facilities.Where(f => f.IsActive == true).FirstOrDefaultAsync(f => f.LowercaseName == name);
-    }
-
     public async Task<Facility?> GetTargetFacility(Guid facilityId)
     {
         return await _appDbContext.Facilities.Where(f => f.IsActive == true).FirstOrDefaultAsync(f => f.FacilityId == facilityId);

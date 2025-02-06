@@ -47,10 +47,6 @@ namespace FEM.Core.FacilityManagement.Infrastructure.Migrations
                     b.Property<bool>("IsActive")
                         .HasColumnType("boolean");
 
-                    b.Property<string>("LowercaseName")
-                        .IsRequired()
-                        .HasColumnType("text");
-
                     b.Property<string>("Name")
                         .IsRequired()
                         .HasColumnType("text");
@@ -91,14 +87,13 @@ namespace FEM.Core.FacilityManagement.Infrastructure.Migrations
                             CreatedAt = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             CreatedUser = new Guid("4d70dbab-6e7b-4b95-948c-a35f6eefd740"),
                             IsActive = true,
-                            LowercaseName = "citadel mindspace",
                             Name = "Citadel Mindspace",
                             OrganizationId = new Guid("04ca782c-ad9d-4d37-a9a3-1b2e0ea7bedb"),
                             PinCode = "575002",
                             StreetAddress = "Yeyyadi",
                             TargetA = 1000.05m,
                             TargetB = 10000.18m,
-                            UpdatedAt = new DateTime(2025, 2, 4, 9, 19, 0, 248, DateTimeKind.Utc).AddTicks(6488),
+                            UpdatedAt = new DateTime(2025, 2, 6, 10, 11, 28, 444, DateTimeKind.Utc).AddTicks(7395),
                             UpdatedUser = new Guid("4d70dbab-6e7b-4b95-948c-a35f6eefd740")
                         },
                         new
@@ -109,14 +104,13 @@ namespace FEM.Core.FacilityManagement.Infrastructure.Migrations
                             CreatedAt = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             CreatedUser = new Guid("4d70dbab-6e7b-4b95-948c-a35f6eefd740"),
                             IsActive = true,
-                            LowercaseName = "vertex",
                             Name = "Vertex",
                             OrganizationId = new Guid("3fd97970-0b96-4cbd-bd71-a61adbeefc03"),
                             PinCode = "575002",
                             StreetAddress = "Bejai kapikad",
                             TargetA = 2000.05m,
                             TargetB = 30000.18m,
-                            UpdatedAt = new DateTime(2025, 2, 4, 9, 19, 0, 248, DateTimeKind.Utc).AddTicks(6509),
+                            UpdatedAt = new DateTime(2025, 2, 6, 10, 11, 28, 444, DateTimeKind.Utc).AddTicks(7410),
                             UpdatedUser = new Guid("4d70dbab-6e7b-4b95-948c-a35f6eefd740")
                         },
                         new
@@ -127,14 +121,13 @@ namespace FEM.Core.FacilityManagement.Infrastructure.Migrations
                             CreatedAt = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             CreatedUser = new Guid("4d70dbab-6e7b-4b95-948c-a35f6eefd740"),
                             IsActive = true,
-                            LowercaseName = "ajanta",
                             Name = "Ajanta",
                             OrganizationId = new Guid("3fd97970-0b96-4cbd-bd71-a61adbeefc03"),
                             PinCode = "575002",
                             StreetAddress = "Bejai kapikad",
                             TargetA = 2000.05m,
                             TargetB = 30000.18m,
-                            UpdatedAt = new DateTime(2025, 2, 4, 9, 19, 0, 248, DateTimeKind.Utc).AddTicks(6518),
+                            UpdatedAt = new DateTime(2025, 2, 6, 10, 11, 28, 444, DateTimeKind.Utc).AddTicks(7415),
                             UpdatedUser = new Guid("4d70dbab-6e7b-4b95-948c-a35f6eefd740")
                         },
                         new
@@ -145,14 +138,13 @@ namespace FEM.Core.FacilityManagement.Infrastructure.Migrations
                             CreatedAt = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             CreatedUser = new Guid("4d70dbab-6e7b-4b95-948c-a35f6eefd740"),
                             IsActive = true,
-                            LowercaseName = "ashoka",
                             Name = "Ashoka",
                             OrganizationId = new Guid("1e3ae92b-1838-4e10-936c-00d387dc28bc"),
                             PinCode = "575002",
                             StreetAddress = "Bejai kapikad",
                             TargetA = 30000.05m,
                             TargetB = 40000.18m,
-                            UpdatedAt = new DateTime(2025, 2, 4, 9, 19, 0, 248, DateTimeKind.Utc).AddTicks(6524),
+                            UpdatedAt = new DateTime(2025, 2, 6, 10, 11, 28, 444, DateTimeKind.Utc).AddTicks(7418),
                             UpdatedUser = new Guid("4d70dbab-6e7b-4b95-948c-a35f6eefd740")
                         },
                         new
@@ -163,14 +155,13 @@ namespace FEM.Core.FacilityManagement.Infrastructure.Migrations
                             CreatedAt = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             CreatedUser = new Guid("4d70dbab-6e7b-4b95-948c-a35f6eefd740"),
                             IsActive = true,
-                            LowercaseName = "citrus",
                             Name = "Citrus",
                             OrganizationId = new Guid("1e3ae92b-1838-4e10-936c-00d387dc28bc"),
                             PinCode = "575002",
                             StreetAddress = "Yeyyadi",
                             TargetA = 36700.05m,
                             TargetB = 45700.18m,
-                            UpdatedAt = new DateTime(2025, 2, 4, 9, 19, 0, 248, DateTimeKind.Utc).AddTicks(6531),
+                            UpdatedAt = new DateTime(2025, 2, 6, 10, 11, 28, 444, DateTimeKind.Utc).AddTicks(7422),
                             UpdatedUser = new Guid("4d70dbab-6e7b-4b95-948c-a35f6eefd740")
                         });
                 });

@@ -37,8 +37,8 @@ namespace FEM.Core.FacilityManagement.Infrastructure.Data
                     CreatedUser = Guid.Parse("4d70dbab-6e7b-4b95-948c-a35f6eefd740"),
                     UpdatedUser = Guid.Parse("4d70dbab-6e7b-4b95-948c-a35f6eefd740"),
                     UpdatedAt = DateTime.UtcNow,
-                    TargetA = 1000.05m,
-                    TargetB = 10000.18m,
+                    TargetA = 1500.05m,
+                    TargetB = 4000.18m,
                     IsActive = true
                 },
                 new Facility
@@ -54,7 +54,7 @@ namespace FEM.Core.FacilityManagement.Infrastructure.Data
                     UpdatedUser = Guid.Parse("4d70dbab-6e7b-4b95-948c-a35f6eefd740"),
                     UpdatedAt = DateTime.UtcNow,
                     TargetA = 2000.05m,
-                    TargetB = 30000.18m,
+                    TargetB = 5000.18m,
                     IsActive = true
                 },
                 new Facility
@@ -69,8 +69,8 @@ namespace FEM.Core.FacilityManagement.Infrastructure.Data
                     CreatedUser = Guid.Parse("4d70dbab-6e7b-4b95-948c-a35f6eefd740"),
                     UpdatedUser = Guid.Parse("4d70dbab-6e7b-4b95-948c-a35f6eefd740"),
                     UpdatedAt = DateTime.UtcNow,
-                    TargetA = 2000.05m,
-                    TargetB = 30000.18m,
+                    TargetA = 2500.05m,
+                    TargetB = 7000.18m,
                     IsActive = true
                 },
                 new Facility
@@ -85,8 +85,8 @@ namespace FEM.Core.FacilityManagement.Infrastructure.Data
                     CreatedUser = Guid.Parse("4d70dbab-6e7b-4b95-948c-a35f6eefd740"),
                     UpdatedUser = Guid.Parse("4d70dbab-6e7b-4b95-948c-a35f6eefd740"),
                     UpdatedAt = DateTime.UtcNow,
-                    TargetA = 30000.05m,
-                    TargetB = 40000.18m,
+                    TargetA = 3000.05m,
+                    TargetB = 9000.18m,
                     IsActive = true
                 },
                 new Facility
@@ -101,8 +101,8 @@ namespace FEM.Core.FacilityManagement.Infrastructure.Data
                     CreatedUser = Guid.Parse("4d70dbab-6e7b-4b95-948c-a35f6eefd740"),
                     UpdatedUser = Guid.Parse("4d70dbab-6e7b-4b95-948c-a35f6eefd740"),
                     UpdatedAt = DateTime.UtcNow,
-                    TargetA = 36700.05m,
-                    TargetB = 45700.18m,
+                    TargetA = 3600.05m,
+                    TargetB = 11000.18m,
                     IsActive = true
                 }
                 );

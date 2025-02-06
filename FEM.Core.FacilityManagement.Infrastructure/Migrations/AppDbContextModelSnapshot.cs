@@ -91,9 +91,9 @@ namespace FEM.Core.FacilityManagement.Infrastructure.Migrations
                             OrganizationId = new Guid("04ca782c-ad9d-4d37-a9a3-1b2e0ea7bedb"),
                             PinCode = "575002",
                             StreetAddress = "Yeyyadi",
-                            TargetA = 1000.05m,
-                            TargetB = 10000.18m,
-                            UpdatedAt = new DateTime(2025, 2, 6, 10, 11, 28, 444, DateTimeKind.Utc).AddTicks(7395),
+                            TargetA = 1500.05m,
+                            TargetB = 4000.18m,
+                            UpdatedAt = new DateTime(2025, 2, 6, 11, 37, 35, 869, DateTimeKind.Utc).AddTicks(4921),
                             UpdatedUser = new Guid("4d70dbab-6e7b-4b95-948c-a35f6eefd740")
                         },
                         new
@@ -109,8 +109,8 @@ namespace FEM.Core.FacilityManagement.Infrastructure.Migrations
                             PinCode = "575002",
                             StreetAddress = "Bejai kapikad",
                             TargetA = 2000.05m,
-                            TargetB = 30000.18m,
-                            UpdatedAt = new DateTime(2025, 2, 6, 10, 11, 28, 444, DateTimeKind.Utc).AddTicks(7410),
+                            TargetB = 5000.18m,
+                            UpdatedAt = new DateTime(2025, 2, 6, 11, 37, 35, 869, DateTimeKind.Utc).AddTicks(4958),
                             UpdatedUser = new Guid("4d70dbab-6e7b-4b95-948c-a35f6eefd740")
                         },
                         new
@@ -125,9 +125,9 @@ namespace FEM.Core.FacilityManagement.Infrastructure.Migrations
                             OrganizationId = new Guid("3fd97970-0b96-4cbd-bd71-a61adbeefc03"),
                             PinCode = "575002",
                             StreetAddress = "Bejai kapikad",
-                            TargetA = 2000.05m,
-                            TargetB = 30000.18m,
-                            UpdatedAt = new DateTime(2025, 2, 6, 10, 11, 28, 444, DateTimeKind.Utc).AddTicks(7415),
+                            TargetA = 2500.05m,
+                            TargetB = 7000.18m,
+                            UpdatedAt = new DateTime(2025, 2, 6, 11, 37, 35, 869, DateTimeKind.Utc).AddTicks(4963),
                             UpdatedUser = new Guid("4d70dbab-6e7b-4b95-948c-a35f6eefd740")
                         },
                         new
@@ -142,9 +142,9 @@ namespace FEM.Core.FacilityManagement.Infrastructure.Migrations
                             OrganizationId = new Guid("1e3ae92b-1838-4e10-936c-00d387dc28bc"),
                             PinCode = "575002",
                             StreetAddress = "Bejai kapikad",
-                            TargetA = 30000.05m,
-                            TargetB = 40000.18m,
-                            UpdatedAt = new DateTime(2025, 2, 6, 10, 11, 28, 444, DateTimeKind.Utc).AddTicks(7418),
+                            TargetA = 3000.05m,
+                            TargetB = 9000.18m,
+                            UpdatedAt = new DateTime(2025, 2, 6, 11, 37, 35, 869, DateTimeKind.Utc).AddTicks(4969),
                             UpdatedUser = new Guid("4d70dbab-6e7b-4b95-948c-a35f6eefd740")
                         },
                         new
@@ -159,9 +159,9 @@ namespace FEM.Core.FacilityManagement.Infrastructure.Migrations
                             OrganizationId = new Guid("1e3ae92b-1838-4e10-936c-00d387dc28bc"),
                             PinCode = "575002",
                             StreetAddress = "Yeyyadi",
-                            TargetA = 36700.05m,
-                            TargetB = 45700.18m,
-                            UpdatedAt = new DateTime(2025, 2, 6, 10, 11, 28, 444, DateTimeKind.Utc).AddTicks(7422),
+                            TargetA = 3600.05m,
+                            TargetB = 11000.18m,
+                            UpdatedAt = new DateTime(2025, 2, 6, 11, 37, 35, 869, DateTimeKind.Utc).AddTicks(5017),
                             UpdatedUser = new Guid("4d70dbab-6e7b-4b95-948c-a35f6eefd740")
                         });
                 });

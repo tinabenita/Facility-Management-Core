@@ -1,4 +1,5 @@
 ﻿using System.Xml.Linq;
+using FEM.Core.FacilityManagement.Application.Extensions;
 using FEM.Core.FacilityManagement.Application.Interface;
 using FEM.Core.FacilityManagement.Domain.Models;
 using FEM.Core.FacilityManagement.Infrastructure.Data;
@@ -18,6 +19,8 @@ internal class FacilityRepository : IFacilityRepository
 
     public async Task<Facility> CreateFacility(Facility facility)
     {
+        if(await _appDbContext.Facilities.AnyAsync(f => f.OrganizationId == facility.OrganizationId && f.Name.ToLower() == facility.Name.ToLower()))
+            throw new ConflictException("Organization already exists in this facility");
 
         await _appDbContext.Facilities.AddAsync(facility);
 
@@ -58,8 +61,12 @@ internal class FacilityRepository : IFacilityRepository
 
     public async Task<Facility> UpdateFacility(Guid facilityId, Facility updatedFacility)
     {
+        if (await _appDbContext.Facilities.AnyAsync(f => f.OrganizationId == updatedFacility.OrganizationId && f.Name.ToLower() == updatedFacility.Name.ToLower()))
+            throw new ConflictException("Organization already exists in this facility");
+
         var facility = await _appDbContext.Facilities.FindAsync(facilityId);
         if (facility == null) return null;
+
 
         _appDbContext.Entry(facility).CurrentValues.SetValues(updatedFacility);
 

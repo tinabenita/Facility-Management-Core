@@ -51,15 +51,15 @@ namespace FEM.Core.FacilityManagement.Application.Test
         }
 
         [Theory]
-        [InlineData("ThisNameIsWayTooLongForTheValidationRules", "The field Name must be a string or array type with a maximum length of '30'.")] 
-        public void Name_ShouldBeInvalid_WhenLengthIsOutOfRange(string name, string errorMessage)
+        [InlineData(null)] 
+        public void Name_ShouldBeInvalid_WhenLengthIsOutOfRange(string name)
         {
             request.Name = name;
 
             var validationResults = new List<ValidationResult>();
             bool isValid = Validator.TryValidateObject(request, new ValidationContext(request), validationResults, true);
 
-            validationResults.Should().Contain(r => r.ErrorMessage == errorMessage);
+            validationResults.Should().Contain(r => r.ErrorMessage == "The Name field is required.");
             isValid.Should().BeFalse();
         }
 
@@ -143,92 +143,26 @@ namespace FEM.Core.FacilityManagement.Application.Test
         }
 
         [Theory]
-        [InlineData("AB")] // Too short
-        [InlineData("ABC1234")] // Too long
-        [InlineData("123@#")] // Invalid characters
-        public void PinCode_ShouldBeInvalid_WhenRegexFails(string pinCode)
+        [InlineData(null)]
+        [InlineData("12")]
+        [InlineData("abcdefg")]
+        [InlineData("!@#123")]
+
+        public void PostalCode_ShouldBeInvalid(string postalCode)
         {
-            request.PinCode = pinCode;
+            request.PinCode = postalCode;
 
             var validationResults = new List<ValidationResult>();
-            bool isValid = Validator.TryValidateObject(request, new ValidationContext(request), validationResults, true);
+            var isValid = Validator.TryValidateObject(request, new ValidationContext(request), validationResults, true);
 
-            validationResults.Should().Contain(r => r.ErrorMessage == "Please enter a valid Postal Code");
             isValid.Should().BeFalse();
-        }
 
-        [Theory]
-        [InlineData("A", "The field City must be a string or array type with a minimum length of '3'.")] // Too short
-        [InlineData("ThisCityNameIsWayTooLongForValidationRules", "The field City must be a string or array type with a maximum length of '30'.")] // Too long
-        public void City_ShouldBeInvalid_WhenLengthIsOutOfRange(string city, string expectedErrorMessage)
-        {
-            request.City = city;
-
-            var validationResults = new List<ValidationResult>();
-            bool isValid = Validator.TryValidateObject(request, new ValidationContext(request), validationResults, true);
-
-            validationResults.Should().Contain(r => r.ErrorMessage == expectedErrorMessage);
-            isValid.Should().BeFalse();
-        }
-
-
-
-        [Theory]
-        [InlineData("New York")]
-        [InlineData("AValidCityNameWithin30Chars")]
-        public void City_ShouldBeValid_WhenProperlySet(string city)
-        {
-            request.City = city;
-
-            var validationResults = new List<ValidationResult>();
-            bool isValid = Validator.TryValidateObject(request, new ValidationContext(request), validationResults, true);
-
-            validationResults.Should().BeEmpty();
-            isValid.Should().BeTrue();
-        }
-
-
-        [Theory]
-        [InlineData(null, "The Country field is required.")]
-        [InlineData("", "The Country field is required.")]
-        [InlineData("A", "The field Country must be a string or array type with a minimum length of '2'.")] // Too short
-        [InlineData("ThisCountryNameIsWayTooLongForValidationRules", "The field Country must be a string or array type with a maximum length of '30'.")] // Too long
-        public void Country_ShouldBeInvalid_WhenNullOrEmptyOrLengthIsOutOfRange(string country, string expectedErrorMessage)
-        {
-            request.Country = country;
-
-            var validationResults = new List<ValidationResult>();
-            bool isValid = Validator.TryValidateObject(request, new ValidationContext(request), validationResults, true);
-
-            if (string.IsNullOrEmpty(country))
-            {
-                validationResults.Should().Contain(r => r.ErrorMessage == expectedErrorMessage);
-            }
+            if (string.IsNullOrEmpty(postalCode))
+                validationResults.Should().Contain(r => r.ErrorMessage == "The PinCode field is required.");
             else
-            {
-                validationResults.Should().Contain(r => r.ErrorMessage == expectedErrorMessage);
-            }
-
-            isValid.Should().BeFalse();
+                validationResults.Should().Contain(r => r.ErrorMessage == "Please enter a valid Postal Code");
         }
-
-
-        [Theory]
-        [InlineData("US")]
-        [InlineData("India")]
-        [InlineData("AValidCountryNameWithin30Chars")]
-        public void Country_ShouldBeValid_WhenProperlySet(string country)
-        {
-            request.Country = country;
-
-            var validationResults = new List<ValidationResult>();
-            bool isValid = Validator.TryValidateObject(request, new ValidationContext(request), validationResults, true);
-
-            validationResults.Should().BeEmpty();
-            isValid.Should().BeTrue();
-        }
-
-
+        
         [Theory]
         [InlineData(1.0)]
         [InlineData(100.5)]

@@ -56,16 +56,15 @@ namespace FEM.Core.FacilityManagement.Domain.Test
         }
 
         [Theory]
-        [InlineData("AB")]
-        [InlineData("ThisNameIsWayTooLongAndExceedsThirtyCharacters")]
+        [InlineData("!@#$%^&*")]
         public void Name_ShouldThrow_Exception_When_NameLengthIsInvalid(string invalidName)
         {
             Facility facility = new();
 
             Action act = () => facility.Name = invalidName;
 
-            act.Should().Throw<Exception>()
-               .WithMessage("Facility name has insufficient characters");
+            act.Should().Throw<ArgumentException>()
+               .WithMessage("Invaild facility name");
         }
 
 

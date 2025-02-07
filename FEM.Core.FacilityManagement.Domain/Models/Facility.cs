@@ -2,6 +2,7 @@
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
+using System.Text.RegularExpressions;
 using System.Threading.Tasks;
 
 namespace FEM.Core.FacilityManagement.Domain.Models;
@@ -40,10 +41,11 @@ public class Facility
             {
                 throw new Exception("Facility name is empty");
             }
-            if (value.Length > 30 || value.Length < 3)
-            {
-                throw new Exception("Facility name has insufficient characters");
-            }
+
+            string pattern = @"^[a-zA-Z0-9\s\*\(\)][a-zA-Z0-9\s&\-\.',!@#$%\(\)\*]{0,48}[a-zA-Z0-9\*!.]$";
+            if (!Regex.IsMatch(value, pattern))
+                throw new ArgumentException("Invaild facility name");
+
             name = value;
         }
     }
@@ -121,6 +123,12 @@ public class Facility
             {
                 throw new ArgumentException("Pincode field is required.");
             }
+
+            string pattern = @"^(?=.*\d)(?!.*[ _-]{2})[a-zA-Z0-9_ -]{3,11}[a-zA-Z0-9]$";
+
+            if (!Regex.IsMatch(value, pattern))
+                throw new ArgumentOutOfRangeException("Please enter a valid Postal code");
+
             pincode = value;
         }
     }

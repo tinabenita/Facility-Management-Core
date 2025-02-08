@@ -61,7 +61,7 @@ internal class FacilityRepository : IFacilityRepository
 
     public async Task<Facility> UpdateFacility(Guid facilityId, Facility updatedFacility)
     {
-        if (await _appDbContext.Facilities.AnyAsync(f => (f.OrganizationId == updatedFacility.OrganizationId && f.Name.ToLower() == updatedFacility.Name.ToLower()) && f.IsActive == true))
+        if (await _appDbContext.Facilities.AnyAsync(f => (f.OrganizationId == updatedFacility.OrganizationId && f.Name.ToLower() == updatedFacility.Name.ToLower()) && f.IsActive == true && f.FacilityId != updatedFacility.FacilityId))
             throw new ConflictException("Organization already exists in this facility");
 
         var facility = await _appDbContext.Facilities.FindAsync(facilityId);
